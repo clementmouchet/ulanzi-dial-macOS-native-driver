@@ -1,0 +1,4 @@
+/* macOS permission prompts for the background driver. */
+"NSAppleEventsUsageDescription" = "Dial OSS Driver는 지정한 시스템 제어를 실행하기 위해 Apple 이벤트를 보냅니다.";
+"NSBluetoothAlwaysUsageDescription" = "Dial OSS Driver는 Ulanzi D100H의 다이얼과 버튼 입력을 받기 위해 블루투스를 사용합니다.";
+"NSBluetoothPeripheralUsageDescription" = "Dial OSS Driver는 Ulanzi D100H의 다이얼과 버튼 입력을 받기 위해 블루투스를 사용합니다.";

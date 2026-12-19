@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%lld lines</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@lines@</string>
+		<key>lines</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld줄</string>
+			<key>other</key>
+			<string>%lld줄</string>
+		</dict>
+	</dict>
+	<key>%lld lines per step</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@lines@</string>
+		<key>lines</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>한 스텝당 %lld줄</string>
+			<key>other</key>
+			<string>한 스텝당 %lld줄</string>
+		</dict>
+	</dict>
+	<key>%lld macros</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@macros@</string>
+		<key>macros</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>매크로 %lld개</string>
+			<key>other</key>
+			<string>매크로 %lld개</string>
+		</dict>
+	</dict>
+	<key>%lld pixels per step</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@pixels@</string>
+		<key>pixels</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>한 스텝당 %lld픽셀</string>
+			<key>other</key>
+			<string>한 스텝당 %lld픽셀</string>
+		</dict>
+	</dict>
+	<key>%lld points</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@points@</string>
+		<key>points</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld포인트</string>
+			<key>other</key>
+			<string>%lld포인트</string>
+		</dict>
+	</dict>
+	<key>%lld profiles</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@profiles@</string>
+		<key>profiles</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>프로필 %lld개</string>
+			<key>other</key>
+			<string>프로필 %lld개</string>
+		</dict>
+	</dict>
+	<key>%lld repetitions</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@repetitions@</string>
+		<key>repetitions</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld회 반복</string>
+			<key>other</key>
+			<string>%lld회 반복</string>
+		</dict>
+	</dict>
+	<key>Every %lld seconds</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@interval@</string>
+		<key>interval</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>매초</string>
+			<key>other</key>
+			<string>%lld초마다</string>
+		</dict>
+	</dict>
+	<key>Imported %lld Shuttle profiles.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@profiles@</string>
+		<key>profiles</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Shuttle 프로필 %lld개를 가져왔습니다.</string>
+			<key>other</key>
+			<string>Shuttle 프로필 %lld개를 가져왔습니다.</string>
+		</dict>
+	</dict>
+	<key>Merging adds copies for %lld matching profiles and %lld matching macros.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>병합하면 일치하는 %#@profiles@와(과) %#@macros@의 복사본이 추가됩니다.</string>
+		<key>macros</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>일치하는 매크로 %lld개</string>
+			<key>other</key>
+			<string>일치하는 매크로 %lld개</string>
+		</dict>
+		<key>profiles</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>일치하는 프로필 %lld개</string>
+			<key>other</key>
+			<string>일치하는 프로필 %lld개</string>
+		</dict>
+	</dict>
+	<key>The file has %lld missing profile or macro references. Import clears these assignments.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@references@</string>
+		<key>references</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>이 파일에 없는 프로필 또는 매크로 참조가 %lld개 있습니다. 가져오면 이 할당이 지워집니다.</string>
+			<key>other</key>
+			<string>이 파일에 없는 프로필 또는 매크로 참조가 %lld개 있습니다. 가져오면 이 할당이 지워집니다.</string>
+		</dict>
+	</dict>
+</dict>
+</plist>
