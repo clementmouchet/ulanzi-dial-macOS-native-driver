@@ -40,6 +40,17 @@ The website builds to `build/site/` and links to the architecture-specific disk 
 
 GitHub Actions uploads **Dial-OSS-Apple-silicon**, **Dial-OSS-Intel**, and **Dial-OSS-Website** as artifacts. Successful **Build macOS** runs on `main` in the official repository automatically publish the site and both installers to GitHub Pages. [Build workflow](../.github/workflows/build-macos.yml)
 
+## Dial artwork
+
+The app bundles the [D100H diagram](../Resources/D100H.svg). Its `button-labels` group contains the English labels, which you can hide for an unlabelled illustration.
+
+| Icon | Full device | Dial only |
+| --- | --- | --- |
+| App | [AppIcon.svg](../Resources/AppIcon.svg) | [AppIconDial.svg](../Resources/AppIconDial.svg) |
+| Menu bar | [MenuBarIcon.svg](../Resources/MenuBarIcon.svg) | [MenuBarIconDial.svg](../Resources/MenuBarIconDial.svg) |
+
+Keep these standalone SVGs in sync with the [interactive diagram](../Sources/DialApp/Mappings/DeviceDiagram.swift), [app icon drawing script](../scripts/draw-app-icon.swift) and [menu bar drawing code](../Sources/DialApp/Application/D100HMenuBarIcon.swift). Running `swift scripts/draw-app-icon.swift` regenerates the two ICNS files and a PNG preview without changing the SVGs.
+
 ## Refresh screenshots and bundled Help
 
 Run `./scripts/capture-screenshots.sh` on macOS to refresh the seven PNGs in `site/images/` used by the website and bundled Help. To save a separate preview, pass an output directory such as `./scripts/capture-screenshots.sh --all build/screenshot-preview`.

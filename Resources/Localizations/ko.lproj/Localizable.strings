@@ -206,7 +206,6 @@
 "Connecting to D100H" = "D100H에 연결하는 중";
 "Connection" = "연결";
 "Continuous ring scrolling becomes smooth scrolling per press-and-turn step." = "연속 링 스크롤이 누르고 돌리는 스텝마다 부드러운 스크롤로 바뀝니다.";
-/* Control modifier key. */
 "Control" = "Control";
 "Control Center" = "제어 센터";
 "Control mappings" = "컨트롤 매핑";
@@ -897,6 +896,8 @@
 "You can edit your mappings and enable access later." = "매핑은 나중에 편집하고 접근 권한도 나중에 켤 수 있습니다.";
 /* Numeric keypad Clear key. */
 "keyboard.clear" = "Clear";
+/* Control modifier key. */
+"keyboard.control" = "Control";
 /* Delete key. */
 "keyboard.delete" = "Delete";
 /* Help key. */

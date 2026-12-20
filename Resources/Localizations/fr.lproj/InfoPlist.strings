@@ -1,0 +1,4 @@
+/* macOS permission prompts for the Settings app. */
+"NSAppleEventsUsageDescription" = "Dial OSS envoie des événements Apple pour exécuter les commandes système que vous avez attribuées.";
+"NSBluetoothAlwaysUsageDescription" = "Dial OSS utilise le Bluetooth pour détecter les rotations de la molette et les appuis sur les boutons de votre Ulanzi D100H.";
+"NSBluetoothPeripheralUsageDescription" = "Dial OSS utilise le Bluetooth pour détecter les rotations de la molette et les appuis sur les boutons de votre Ulanzi D100H.";

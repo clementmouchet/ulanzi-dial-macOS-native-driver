@@ -174,6 +174,7 @@ struct DeviceDiagram: View {
         }
         return Text(verbatim: control.displayName)
             .font(.system(size: layout.fontSize, weight: .semibold))
+            .fontWidth(compact && showsRotationControls ? .condensed : .standard)
             .foregroundStyle(highlighted ? Color.primary : Color.secondary)
             .multilineTextAlignment(textAlignment)
             .lineLimit(2)
@@ -343,6 +344,7 @@ struct DeviceDiagram: View {
                 Image(systemName: control.icon)
                 Text(title)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.8)
             }
             .fontWeight(emphasized ? .semibold : .regular)
             .foregroundStyle(emphasized ? Color.accentColor : Color.primary)
@@ -467,7 +469,7 @@ private enum D100HDrawing {
     static let middleKeyBump = Path(roundedRect: CGRect(x: 231, y: 28, width: 66, height: 8), cornerRadius: 4)
     static let indicator = circle(x: 403, y: 196, radius: 7)
     static let wheelCenter = CGPoint(x: 264, y: 370)
-    static let wheelLabelFrame = CGRect(x: wheelCenter.x - 56, y: wheelCenter.y - 22, width: 112, height: 44)
+    static let wheelLabelFrame = CGRect(x: wheelCenter.x - 80, y: wheelCenter.y - 22, width: 160, height: 44)
     static let wheel = circle(x: wheelCenter.x, y: wheelCenter.y, radius: 157)
     static let wheelRimRadius: CGFloat = 147
     static let wheelRim = circle(x: wheelCenter.x, y: wheelCenter.y, radius: wheelRimRadius)

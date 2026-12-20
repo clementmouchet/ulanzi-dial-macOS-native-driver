@@ -206,7 +206,6 @@
 "Connecting to D100H" = "Connecting to D100H";
 "Connection" = "Connection";
 "Continuous ring scrolling becomes smooth scrolling per press-and-turn step." = "Continuous ring scrolling becomes smooth scrolling per press-and-turn step.";
-/* Control modifier key. */
 "Control" = "Control";
 "Control Center" = "Control Center";
 "Control mappings" = "Control mappings";
@@ -897,6 +896,8 @@
 "You can edit your mappings and enable access later." = "You can edit your mappings and enable access later.";
 /* Numeric keypad Clear key. */
 "keyboard.clear" = "Clear";
+/* Control modifier key. */
+"keyboard.control" = "Control";
 /* Delete key. */
 "keyboard.delete" = "Delete";
 /* Help key. */

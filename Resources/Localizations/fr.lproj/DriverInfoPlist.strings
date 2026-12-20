@@ -1,0 +1,4 @@
+/* macOS permission prompts for the background driver. */
+"NSAppleEventsUsageDescription" = "Dial OSS Driver envoie des événements Apple pour exécuter les commandes système que vous avez attribuées.";
+"NSBluetoothAlwaysUsageDescription" = "Dial OSS Driver utilise le Bluetooth pour détecter les rotations de la molette et les appuis sur les boutons de votre Ulanzi D100H.";
+"NSBluetoothPeripheralUsageDescription" = "Dial OSS Driver utilise le Bluetooth pour détecter les rotations de la molette et les appuis sur les boutons de votre Ulanzi D100H.";

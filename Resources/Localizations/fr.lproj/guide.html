@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Installez Dial OSS et configurez votre Ulanzi D100H sur Mac.">
+  <meta name="theme-color" content="#edf1f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1d2026" media="(prefers-color-scheme: dark)">
+  <title>Guide d’utilisation de Dial OSS</title>
+  <link rel="icon" href="images/dial-oss-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="topbar">
+    <div class="shell nav-inner">
+      <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true"></span>Dial OSS</a>
+      <nav aria-label="Navigation principale">
+        <a href="index.html#features">Fonctionnalités</a>
+        <a href="guide.html" aria-current="page">Guide d’utilisation</a>
+        <a href="https://github.com/clementmouchet/ulanzi-dial-macOS-native-driver">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell guide-layout" id="main" tabindex="-1">
+    <header class="guide-intro">
+      <h1>Guide d’utilisation de Dial OSS</h1>
+      <p class="lead">Configurez votre Ulanzi D100H sur Mac et attribuez des actions à ses boutons et à sa molette.</p>
+    </header>
+
+    <aside class="guide-toc">
+      <nav aria-label="Sur cette page">
+        <p class="toc-title">Sur cette page</p>
+        <ul>
+          <li><a href="#install">Installer Dial OSS</a></li>
+          <li><a href="#connect-the-d100h">Connecter le D100H</a></li>
+          <li><a href="#map-a-control">Affecter une action à une commande</a></li>
+          <li><a href="#available-actions">Actions disponibles</a></li>
+          <li><a href="#application-profiles">Profils d’app</a></li>
+          <li><a href="#macros">Macros</a></li>
+          <li><a href="#combinations">Combinaisons</a></li>
+          <li><a href="#virtual-shuttle">Navette virtuelle</a></li>
+          <li><a href="#settings-files">Fichiers de réglages</a></li>
+          <li><a href="#apple-intelligence">Apple Intelligence</a></li>
+          <li><a href="#mcp-setup">Configuration de MCP</a></li>
+          <li><a href="#agent-edit-setup">Modifications via ACP et en ligne de commande</a></li>
+          <li><a href="#undo-and-redo">Annuler et rétablir</a></li>
+          <li><a href="#set-standby-and-sleep-timers">Régler les délais de mise en veille</a></li>
+          <li><a href="#run-at-login">Démarrer à l’ouverture de session</a></li>
+          <li><a href="#remove-dial-oss">Désinstaller Dial OSS</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="guide-content">
+      <section aria-labelledby="install">
+        <h2 id="install">Installer Dial OSS</h2>
+        <p>Dial OSS nécessite macOS 15 ou une version ultérieure sur un Mac doté d’une puce Apple ou d’un processeur Intel.</p>
+        <p>Ouvrez le <strong>menu Pomme → À propos de ce Mac</strong>. Choisissez <strong>Dial OSS (Apple silicon).dmg</strong> si votre Mac est doté d’une puce Apple ou <strong>Dial OSS (Intel).dmg</strong> s’il est équipé d’un processeur Intel. <a href="index.html#get-dial-oss">Télécharger Dial OSS</a></p>
+        <p>Ouvrez l’image disque correspondante et faites glisser <strong>Dial OSS</strong> dans le dossier Applications. L’ouverture de l’app lance aussi le pilote intégré <strong>Dial OSS Driver</strong>.</p>
+        <p>Si macOS bloque l’ouverture de l’app et que vous êtes sûr de sa provenance, suivez les instructions d’Apple pour ouvrir une app d’un développeur non identifié. <a href="https://support.apple.com/en-us/102445">Ouvrir une app de confiance</a></p>
+      </section>
+
+      <section aria-labelledby="connect-the-d100h">
+        <h2 id="connect-the-d100h">Connecter le D100H</h2>
+        <p>Quittez Ulanzi Studio et allumez votre D100H. Choisissez le mode de connexion adapté à <a href="https://www.ulanzi.com/products/d100h-dial-creative-controller-i003">votre modèle</a>.</p>
+        <ul>
+          <li><strong>USB (modèle Dual-Mode)</strong> — Reliez le D100H à votre Mac avec un câble USB permettant le transfert de données. Ouvrez Dial OSS et vérifiez que la mention <strong>USB</strong> apparaît dans <strong>Réglages du pilote… → Ulanzi D100H → Connexion</strong>.</li>
+          <li><strong>Bluetooth (les deux modèles)</strong> — Sur le modèle Dual-Mode, débranchez le câble USB. Sous le D100H, maintenez le bouton de changement d’appareil enfoncé pendant environ trois secondes, jusqu’à ce que le voyant de jumelage clignote. Sélectionnez <strong>UlanziDial</strong> dans <strong>Réglages Système → Bluetooth</strong>. Ouvrez Dial OSS et autorisez <strong>Dial OSS Driver</strong> à utiliser le Bluetooth.</li>
+        </ul>
+        <p>Dial OSS utilise automatiquement la connexion USB dès que le modèle Dual-Mode répond par câble. Débranchez le câble pour revenir au Bluetooth si le D100H est jumelé à ce Mac et que le Bluetooth est disponible. Le modèle Standard utilise le Bluetooth même pendant la recharge par USB-C.</p>
+        <p>Lorsque Dial OSS vous propose de configurer l’accessibilité, choisissez <strong>Demander l’accès…</strong>, puis activez <strong>Dial OSS Driver</strong> dans <strong>Réglages Système → Confidentialité et sécurité → Accessibilité</strong>.</p>
+        <p>Si le pilote ne figure pas dans la liste, choisissez <strong>Copier le chemin du dossier du pilote</strong> dans la fenêtre de configuration. Dans Accessibilité, cliquez sur <strong>+</strong>, appuyez sur <strong>Maj–Commande–G</strong> et collez le chemin. Sélectionnez <strong>Dial OSS Driver</strong>, cliquez sur <strong>Ouvrir</strong>, puis activez le pilote. Si Dial OSS indique toujours qu’une autorisation est nécessaire, choisissez <strong>Relancer après avoir autorisé l’accès</strong>. Une fois l’accès autorisé, cliquez sur <strong>Terminé</strong>.</p>
+        <p>Vous pouvez choisir <strong>Configurer plus tard</strong> et continuer à modifier vos affectations. Pour reprendre la configuration, choisissez <strong>Configurer…</strong> dans le bandeau d’avertissement ou <strong>Réglages du pilote… → Configurer l’accessibilité…</strong>.</p>
+        <p>Si vous utilisiez une version qui intégrait le pilote aux réglages, la mise à jour de Dial OSS conserve vos affectations et vos préférences, y compris le démarrage à l’ouverture de session. macOS peut vous demander d’autoriser <strong>Dial OSS Driver</strong> à utiliser le Bluetooth et les fonctions d’accessibilité.</p>
+        <p>Si Dial OSS continue de chercher le D100H, quittez Ulanzi Studio et sortez le D100H de veille. Pour une connexion USB, vérifiez que vous disposez du modèle Dual-Mode et essayez un câble qui permet de transférer des fichiers. Pour le Bluetooth, sélectionnez le canal de jumelage de ce Mac et vérifiez que <strong>Dial OSS Driver</strong> est activé dans <strong>Réglages Système → Confidentialité et sécurité → Bluetooth</strong>. Pour réessayer, choisissez <strong>Reconnecter</strong> dans <strong>Réglages du pilote…</strong>. Les informations sur la batterie et l’appareil s’affichent à mesure que le D100H les transmet.</p>
+      </section>
+
+      <section aria-labelledby="map-a-control">
+        <h2 id="map-a-control">Affecter une action à une commande</h2>
+        <p>Dans les réglages, sélectionnez un profil. En haut de l’éditeur, à droite, ouvrez le menu <strong>Commande</strong> et choisissez une commande dans l’un des groupes <strong>Côté gauche</strong>, <strong>Dessus</strong>, <strong>Côté droit</strong> ou <strong>Molette</strong>. Dans la vue <strong>Schéma</strong>, sélectionnez directement un bouton ou la molette, ou choisissez <strong>Gauche</strong> ou <strong>Droite</strong> sur les lignes <strong>Rotation</strong> et <strong>Appui et rotation</strong>. La vue <strong>Liste</strong> présente les quatre mêmes groupes. Sous <strong>Molette</strong>, vous pouvez configurer séparément les gestes <strong>Clic sur la molette</strong>, <strong>Rotation à gauche</strong>, <strong>Rotation à droite</strong>, <strong>Appui et rotation à gauche</strong> et <strong>Appui et rotation à droite</strong>. Par défaut, chaque cran de la molette fait défiler le contenu verticalement d’une ligne.</p>
+        <figure class="app-preview guide-preview">
+          <a href="images/dial-oss-settings.png">
+            <img src="images/dial-oss-settings.png" width="2432" height="1664" alt="Dans le profil Premiere Pro, la rotation de la molette vers la droite simule un appui sur la touche Flèche droite pour avancer d’une image." loading="lazy" decoding="async">
+          </a>
+        </figure>
+        <p>L’aperçu en temps réel indique la commande que l’app détecte. En haut à droite de la fenêtre des réglages, vous pouvez consulter l’état de la connexion et le niveau de la batterie lorsque le D100H le transmet.</p>
+        <p>Pour les boutons du dessus et les boutons latéraux, utilisez <strong>Déclencheur</strong> pour associer une action à un appui simple, double ou prolongé. Vous pouvez aussi en associer une à chaque sens de rotation de la molette lorsque vous maintenez le bouton enfoncé.</p>
+        <h3 id="profile-preview">Afficher un aperçu du profil</h3>
+        <p>Choisissez <strong>Aperçu</strong> à côté de <strong>Schéma</strong>. Les actions affectées aux boutons s’affichent autour du D100H. En dessous figurent les affectations de la molette, les combinaisons et les déclencheurs configurés pour les boutons. Faites défiler la vue pour voir les positions de la navette virtuelle et les transitions configurées. Sélectionnez une affectation pour mettre en évidence les commandes correspondantes sur le schéma de l’appareil.</p>
+        <figure class="app-preview guide-preview">
+          <a href="images/dial-oss-profile-preview.png">
+            <img src="images/dial-oss-profile-preview.png" width="2432" height="1664" alt="L’aperçu de Dial OSS réunit les boutons annotés du D100H, les affectations de la molette et les combinaisons." loading="lazy" decoding="async">
+          </a>
+        </figure>
+      </section>
+
+      <section aria-labelledby="available-actions">
+        <h2 id="available-actions">Actions disponibles</h2>
+        <dl>
+          <dt>Raccourci clavier</dt>
+          <dd>Enregistrez une combinaison de touches ou choisissez une touche. Si vous n’avez indiqué que des touches de modification, le raccourci reste en attente jusqu’au choix d’une touche principale. Pour un bouton physique, utilisez Répétition pour maintenir le raccourci enfoncé ou régler sa fréquence de répétition.</dd>
+          <dt>Défilement et défilement fluide</dt>
+          <dd>À chaque cran de la molette, faites défiler le contenu par lignes ou de façon fluide sur un nombre de pixels défini. Pour chaque affectation, choisissez la direction et, si vous le souhaitez, des touches de modification.</dd>
+          <dt>Clic de souris</dt>
+          <dd>Effectuez un clic simple, double ou triple, éventuellement avec des touches de modification, ou activez et désactivez le maintien du bouton gauche ou droit.</dd>
+          <dt>Touches de modification</dt>
+          <dd>Maintenez la touche Contrôle, Option, Maj ou Commande enfoncée à l’aide d’un bouton physique. Les gestes sur la molette et les étapes d’une macro produisent un appui bref sur les touches sélectionnées.</dd>
+          <dt>Commande système</dt>
+          <dd>Dans Fenêtres et bureau, vous pouvez changer d’espace, passer d’une fenêtre à l’autre ou ouvrir Mission Control. L’option Mosaïque de fenêtres permet d’agrandir, de centrer ou de réorganiser les fenêtres. Vous trouverez Spotlight et les captures d’écran dans Outils système, et les commandes de navigation au clavier dans Accessibilité.</dd>
+          <dt>Ouvrir une app</dt>
+          <dd>Choisissez l’app à ouvrir.</dd>
+          <dt>Ouvrir un site web</dt>
+          <dd>Saisissez une adresse HTTP ou HTTPS.</dd>
+          <dt>Saisir du texte</dt>
+          <dd>Insérez un texte enregistré dans le champ actif.</dd>
+          <dt>Changer de profil</dt>
+          <dd>Parcourez les profils de l’app active, choisissez un profil par son nom ou réactivez la sélection automatique.</dd>
+          <dt>Exécuter une macro</dt>
+          <dd>Lancez une séquence enregistrée d’actions et de pauses.</dd>
+        </dl>
+        <p><strong>Passer à l’espace de gauche</strong> et <strong>Passer à l’espace de droite</strong> utilisent respectivement Contrôle–Flèche gauche et Contrôle–Flèche droite. Si nécessaire, activez ces deux raccourcis dans <strong>Réglages Système → Clavier → Raccourcis clavier → Mission Control</strong>. <a href="https://support.apple.com/en-sg/guide/mac-help/-mh14112/mac">Guide d’Apple sur les espaces</a></p>
+      </section>
+
+      <section aria-labelledby="application-profiles">
+        <h2 id="application-profiles">Profils d’app</h2>
+        <p>La barre latérale affiche d’abord <strong>Toutes les apps</strong>, puis regroupe les profils par nom de A à Z. Les noms qui commencent par un chiffre ou un autre caractère en dehors de la plage A à Z figurent sous <strong>#</strong>.</p>
+        <p>Maintenez la touche Maj enfoncée et cliquez pour sélectionner une série de profils consécutifs. Pour ajouter ou retirer des profils un à un, maintenez plutôt la touche Commande enfoncée. Lorsque la barre latérale est active, appuyez sur <strong>Commande–Supprimer</strong> pour supprimer la sélection. Si vous avez sélectionné plusieurs profils, vous pouvez aussi faire un clic droit sur l’une des lignes sélectionnées et choisir <strong>Supprimer les profils sélectionnés</strong>. Le raccourci <strong>Commande–Z</strong> rétablit tous les profils supprimés en une seule fois.</p>
+        <p>Si l’app au premier plan n’a pas de profil, les affectations de <strong>Toutes les apps</strong> s’appliquent. Dans les réglages, ajoutez un profil d’app, choisissez l’app à associer, puis configurez les commandes du profil. Dial OSS change de profil lorsque vous changez d’app. Les commandes que vous n’avez pas personnalisées gardent l’affectation du profil « Toutes les apps ».</p>
+        <p>En haut à gauche de la fenêtre des réglages, le profil que vous modifiez apparaît sous <strong>Ulanzi D100H</strong>. À droite, sous l’état de la connexion, <strong>App active</strong> indique le nom et l’icône de la dernière app utilisée en dehors de Dial OSS. Dans la barre latérale, un point vert signale le profil actif. Cliquez sur sa ligne pour modifier ses affectations.</p>
+        <p>Pour créer un autre profil pour la même app, choisissez-la à nouveau lors de l’ajout d’un profil. Pour définir le profil qui s’active quand vous passez à cette app, faites un clic droit sur le profil souhaité et choisissez <strong>Définir par défaut pour</strong> suivi du nom de l’app. Une étoile signale le profil par défaut dans la barre latérale.</p>
+        <p>Dans la barre des menus, ouvrez le menu Dial OSS et placez le pointeur sur l’appareil connecté. Si l’app active possède plusieurs profils, choisissez-en un sous son nom. Ce choix reste valable jusqu’au prochain changement d’app. Pour conserver le même profil d’une app à l’autre, choisissez-le dans <strong>Profils manuels</strong>. Pour que le profil s’adapte de nouveau à l’app au premier plan, choisissez <strong>Reprendre la sélection automatique</strong>.</p>
+        <p>Pour parcourir les profils d’une app, affectez à une commande l’action <strong>Changer de profil → Profil suivant de l’app active</strong> ou <strong>Profil précédent de l’app active</strong>. Choisissez une option portant la mention <strong>profils manuels inclus</strong> pour parcourir aussi les profils manuels. Pour utiliser temporairement un autre profil depuis les réglages, faites un clic droit sur ce profil et choisissez <strong>Utiliser pour</strong> suivi du nom de l’app active. Choisissez <strong>Reprendre la sélection automatique</strong> pour revenir au profil par défaut.</p>
+        <p>Activez <strong>Réglages du pilote → Changement de profil → Afficher le changement de profil en superposition</strong> pour voir brièvement le nom du profil à l’écran lorsque vous changez de profil à l’aide d’une commande dans la même app. Ce message n’apparaît pas dans le Centre de notifications.</p>
+        <p>Le menu contextuel d’un profil permet de le dupliquer, de le renommer ou de l’associer à une autre app. Faites glisser le séparateur pour redimensionner la barre latérale des profils.</p>
+      </section>
+
+      <section aria-labelledby="macros">
+        <h2 id="macros">Macros</h2>
+        <p>Ouvrez <strong>Macros…</strong> et créez une macro. Pour ajouter une étape, cliquez sur <strong>Ajouter</strong>. Sélectionnez une action ou <strong>Attendre</strong>, puis réglez le délai avant l’étape. Vous pouvez répéter certaines actions à l’intervalle de votre choix.</p>
+        <p>Utilisez <strong>Ajouter un groupe</strong> pour alterner entre plusieurs séquences, à raison d’une par activation. Cliquez sur <strong>Terminé</strong>, puis affectez la macro à une commande avec <strong>Exécuter une macro</strong>.</p>
+        <figure class="app-preview guide-preview">
+          <a href="images/dial-oss-macros.png">
+            <img src="images/dial-oss-macros.png" width="1802" height="1324" alt="Dans Premiere Pro, une macro revient à la coupe précédente, avance de deux images et ajoute une marque." loading="lazy" decoding="async">
+          </a>
+          <figcaption>Placez une marque de révision deux images après une coupe dans Premiere Pro.</figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="combinations">
+        <h2 id="combinations">Combinaisons</h2>
+        <p>Choisissez <strong>Combinaisons…</strong> dans l’inspecteur des affectations et sélectionnez les commandes sur le schéma. Affectez une seule action à la combinaison, par exemple un raccourci clavier, un défilement fluide ou une macro. Définissez les combinaisons communes dans <strong>Toutes les apps</strong>. Vous pouvez ensuite les modifier ou les désactiver pour chaque profil.</p>
+        <table aria-label="Nombre d’affectations selon le déclencheur de la navette virtuelle">
+          <thead>
+            <tr><th scope="col">Déclencheur de la navette virtuelle</th><th scope="col">Combinaisons physiques</th><th scope="col">Zones et transitions virtuelles</th><th scope="col">Total</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Désactivé</th><td>755</td><td>0</td><td><strong>755</strong></td></tr>
+            <tr><th scope="row">Un bouton latéral au choix</th><td>372</td><td>225</td><td><strong>597</strong></td></tr>
+            <tr><th scope="row">Appui et rotation</th><td>501</td><td>225</td><td><strong>726</strong></td></tr>
+            <tr><th scope="row">Bascule au clic</th><td>628</td><td>225</td><td><strong>853</strong></td></tr>
+          </tbody>
+        </table>
+        <p>Lorsque la navette virtuelle est désactivée, les combinaisons physiques comprennent 120 combinaisons de boutons seuls et 635 combinaisons de boutons et de gestes sur la molette. Un déclencheur latéral réserve un bouton. Le mode <strong>Appui et rotation</strong> réserve les gestes <strong>Appui et rotation à gauche</strong> et <strong>Appui et rotation à droite</strong>. Le mode <strong>Bascule au clic</strong> réserve le geste <strong>Clic sur la molette</strong>. Ces chiffres tiennent compte des combinaisons disponibles entre deux utilisations de la navette et dépendent des commandes simultanées que l’appareil peut détecter.</p>
+        <p>Quel que soit le déclencheur activé, vous disposez de 225 commandes virtuelles réparties entre 15 zones et 210 transitions orientées. La navette reconnaît les transitions longues d’après la succession des crans de la molette. <a href="#virtual-shuttle">Configurer les zones et les transitions</a></p>
+        <p>Pour utiliser le D100H d’une seule main, appuyez avec deux doigts sur deux boutons voisins du dessus ou maintenez un bouton latéral enfoncé avec le pouce tout en tournant la molette. Essayez les combinaisons suivantes dans le profil de chaque app.</p>
+        <ul>
+          <li><strong>Premiere Pro.</strong> Appuyez sur <strong>Haut gauche + Haut centre</strong> pour ajouter une marque (<kbd>M</kbd>). <a href="https://helpx.adobe.com/premiere/desktop/get-started/keyboard-shortcuts/default-keyboard-shortcuts.html">Raccourcis de Premiere Pro</a></li>
+          <li><strong>After Effects.</strong> Maintenez le bouton <strong>Gauche (haut)</strong> enfoncé et tournez la molette vers la gauche pour revenir à l’image précédente (<kbd>Page précédente</kbd>) ou vers la droite pour passer à l’image suivante (<kbd>Page suivante</kbd>). Maintenez le même bouton enfoncé et cliquez sur la molette pour lancer ou arrêter la prévisualisation (<kbd>Espace</kbd>). <a href="https://helpx.adobe.com/after-effects/desktop/get-started/keyboard-shortcuts/keyboard-shortcuts-reference.html">Raccourcis d’After Effects</a></li>
+          <li><strong>Lightroom Classic.</strong> Avec le pinceau de retouche locale actif, maintenez le bouton <strong>Gauche (bas)</strong> enfoncé et tournez la molette vers la gauche pour réduire la taille du pinceau (<kbd>[</kbd>) ou vers la droite pour l’augmenter (<kbd>]</kbd>). <a href="https://helpx.adobe.com/lightroom-classic/desktop/introduction-to-lightroom-classic/keyboard-shortcuts.html">Raccourcis de Lightroom Classic</a></li>
+        </ul>
+        <figure class="app-preview guide-preview">
+          <a href="images/dial-oss-combinations.png">
+            <img src="images/dial-oss-combinations.png" width="1632" height="1294" alt="Dans After Effects, une rotation à droite avec le bouton Gauche (haut) enfoncé simule un appui sur Page suivante pour avancer d’une image." loading="lazy" decoding="async">
+          </a>
+        </figure>
+        <p>Pour enregistrer une combinaison avec le D100H connecté, choisissez <strong>Enregistrer la combinaison…</strong>. Pour une combinaison de boutons seuls, maintenez-les enfoncés ensemble, puis relâchez-en un. Pour inclure la molette, maintenez les boutons enfoncés pendant que vous cliquez sur la molette ou que vous la tournez. L’appareil signale le geste <strong>Clic sur la molette</strong> lorsque vous la relâchez. Gardez donc les autres boutons enfoncés jusque-là. Pour une rotation avec la molette enfoncée, choisissez <strong>Appui et rotation à gauche</strong> ou <strong>Appui et rotation à droite</strong>.</p>
+        <p>Les boutons enfoncés doivent correspondre exactement à ceux de la combinaison enregistrée. Un bouton de plus change la combinaison. Si la combinaison inclut une rotation de la molette, l’action s’exécute à chaque cran dans le sens prévu. Lorsque plusieurs combinaisons ont des boutons en commun, la plus courte peut attendre brièvement un autre appui, voire le relâchement des boutons si une combinaison avec la molette est possible.</p>
+        <p>Une combinaison reconnue est prioritaire sur les actions individuelles de ses commandes. Si vous appuyez sur un seul des boutons d’une combinaison, son action ne se déclenche qu’au relâchement. Une action de maintien ou de répétition produit alors un seul appui. En mode <strong>Bascule au clic</strong>, un clic active ou désactive la navette virtuelle même si vous maintenez d’autres boutons enfoncés. Lorsque vous activez la navette par un bouton latéral ou par un clic, toutes les rotations de la molette commandent la navette.</p>
+      </section>
+
+      <section aria-labelledby="virtual-shuttle">
+        <h2 id="virtual-shuttle">Navette virtuelle</h2>
+        <p>Ouvrez <strong>Réglages du pilote… → Navette virtuelle</strong> pour choisir le mode d’activation par défaut. Pour sélectionner un déclencheur ou l’option <strong>Désactivé</strong> pour un profil, ouvrez le menu <strong>Navette virtuelle</strong> sous <strong>Commande</strong> dans l’inspecteur des affectations de la vue <strong>Schéma</strong> ou <strong>Liste</strong>. Sélectionnez <strong>Réglage du pilote</strong> pour reprendre le mode d’activation par défaut.</p>
+        <ul>
+          <li><strong>Bascule au clic.</strong> Cliquez sur la molette pour activer la navette virtuelle en position centrale. Tournez la molette pour passer d’une position à l’autre, puis cliquez à nouveau pour revenir au centre et rétablir le fonctionnement habituel de la molette. La navette reste active pendant les pauses. Elle se réinitialise si vous changez d’app ou de profil, ou si vous déconnectez le D100H. Le clic sur la molette est réservé à l’activation et à la désactivation de la navette, même si vous maintenez d’autres boutons enfoncés. Les sept boutons conservent leurs affectations. Tant que la navette est active, elle réagit aux rotations de la molette avec ou sans appui.</li>
+          <li><strong>Bouton latéral.</strong> Maintenez le bouton latéral choisi enfoncé pendant que vous tournez la molette. Relâchez-le pour revenir au centre.</li>
+          <li><strong>Appui et rotation.</strong> Appuyez sur la molette et tournez-la pour passer d’une position à l’autre. La navette revient au centre une fois le délai d’inactivité écoulé ou dès que vous tournez la molette sans appuyer.</li>
+        </ul>
+        <p>Si un déclencheur de la navette virtuelle est activé pour le profil sélectionné, ouvrez la vue <strong>Schéma</strong> ou <strong>Aperçu</strong>, puis utilisez ce déclencheur sur le D100H connecté. Les deux vues indiquent la position de la navette et mettent les transitions en évidence à mesure que vous tournez la molette.</p>
+        <p>Dans la vue <strong>Schéma</strong>, cliquez sur un repère bleu en haut de la molette ou sur une position de la piste de la navette pour modifier son affectation. Sélectionnez <strong>Toutes les apps</strong> pour modifier les affectations communes aux profils.</p>
+        <p>Pour affecter une action à une transition, cliquez sur une flèche entre deux positions de la piste. Vous pouvez aussi choisir une transition dans le menu <strong>Commande</strong> de l’inspecteur ou développer <strong>Transitions de la navette</strong> dans la vue <strong>Liste</strong>. Choisissez deux positions différentes pour <strong>Départ</strong> et <strong>Arrivée</strong>. Cliquez sur <strong>Inverser</strong> pour changer de sens.</p>
+        <p>Pour déclencher une transition longue, par exemple <strong>Centre → Droite 3</strong>, tournez la molette dans le même sens sans laisser passer plus d’une demi-seconde entre deux crans. Une pause ou un changement de sens marque le début d’un nouveau mouvement. Si plusieurs transitions configurées correspondent au trajet jusqu’à la position atteinte, la plus longue s’exécute. Au retour au centre, l’action affectée au retour direct est prioritaire sur les transitions entre les positions intermédiaires.</p>
+        <p>Si vous avez activé l’affichage en superposition, faites glisser le panneau pour le déplacer ou l’un de ses coins pour le redimensionner en conservant ses proportions. Dial OSS mémorise sa taille et sa position.</p>
+        <p>Dans <strong>Réglages du pilote… → Navette virtuelle → Aspect de l’affichage en superposition</strong>, choisissez <strong>Verre transparent</strong>, <strong>Verre teinté</strong> ou <strong>Classique</strong>. Verre transparent est le réglage par défaut sous macOS 26 et versions ultérieures. Les deux effets de verre s’adaptent au mode clair ou sombre du système. Les versions antérieures de macOS utilisent l’aspect Classique.</p>
+        <p>Lorsque la navette virtuelle est active, l’icône de Dial OSS dans la barre des menus représente le contour de la bague du ShuttlePRO v2 et indique la position actuelle, de −1 à −7 à gauche et de +1 à +7 à droite. Au centre, l’icône <strong>Molette seule</strong> affiche deux petites flèches de rotation de sens opposés. L’icône <strong>D100H</strong> affiche 0. Pour modifier le retour haptique des crans de la molette, ouvrez <strong>Réglages du pilote… → Ulanzi D100H → Retour haptique</strong> lorsque le D100H est connecté. Ce réglage s’applique à l’ensemble de l’appareil.</p>
+        <figure class="app-preview guide-preview">
+          <a href="images/dial-oss-virtual-shuttle.png">
+            <img src="images/dial-oss-virtual-shuttle.png" width="2432" height="1664" alt="Dans le profil Premiere Pro, le passage de Droite 2 à Droite 3 sur la navette virtuelle envoie la touche L pour accélérer la lecture avant." loading="lazy" decoding="async">
+          </a>
+        </figure>
+        <h3 id="premiere-shuttle-example">Lecture dans Premiere Pro</h3>
+        <p>Tournez la molette normalement pour avancer ou reculer image par image, puis cliquez dessus pour passer à la lecture à vitesse variable. Cet exemple utilise les touches J, K et L de Premiere Pro. Activez le Moniteur du programme pour l’essayer sur une séquence. <a href="https://helpx.adobe.com/premiere/desktop/render-and-export/render-sequences-for-playback/play-active-sequence-in-program-monitor.html">Guide d’Adobe sur la lecture dans Premiere Pro</a></p>
+        <table class="guide-mappings" aria-label="Affectations de la navette virtuelle pour Premiere Pro">
+          <thead>
+            <tr><th scope="col">Commande</th><th scope="col">Raccourci</th><th scope="col">Action</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Rotation simple à gauche ou à droite</td><td><kbd>←</kbd> ou <kbd>→</kbd></td><td>Reculer ou avancer d’une image</td></tr>
+            <tr><td>Centre → Gauche 1 ou Droite 1</td><td><kbd>J</kbd> ou <kbd>L</kbd></td><td>Lancer la lecture arrière ou avant</td></tr>
+            <tr><td>Gauche 2 → Gauche 3 ou Droite 2 → Droite 3</td><td><kbd>J</kbd> ou <kbd>L</kbd></td><td>Accélérer la lecture dans le même sens</td></tr>
+            <tr><td>Gauche 1 ou Droite 1 → Centre</td><td><kbd>K</kbd></td><td>Arrêter la lecture</td></tr>
+          </tbody>
+        </table>
+        <p>Dans cet exemple, les transitions Droite 1 → Droite 2 et Gauche 1 → Gauche 2 conservent la vitesse de lecture en cours. Un deuxième clic sur la molette rétablit le défilement image par image. <a href="index.html#preview-title">Essayer la démo animée de Premiere Pro</a></p>
+      </section>
+
+      <section aria-labelledby="settings-files">
+        <h2 id="settings-files">Fichiers de réglages</h2>
+        <p>Ouvrez <strong>Fichiers de réglages</strong> pour exporter tous les réglages ou le profil actuel au format natif de Dial OSS. Vérifiez le contenu d’une sauvegarde avant de l’importer. Vous pouvez remplacer vos réglages ou les fusionner avec tout ou partie de la sauvegarde. L’importation des profils sélectionnés inclut aussi les profils et les macros auxquels ils font référence.</p>
+        <h3>Importer un préréglage Studio</h3>
+        <ol>
+          <li>Dans Ulanzi Studio, exportez un préréglage D100H à une seule disposition au format <code>.ulanziDeckProfile</code> ou <code>.zip</code>. <a href="https://bbs.ulanzistudio.com/thread-159-1-1.html">Instructions relatives aux préréglages Ulanzi Studio</a></li>
+          <li>Dans Dial OSS, ouvrez <strong>Fichiers de réglages → Importer les réglages → Préréglage Ulanzi Studio…</strong>, puis sélectionnez le fichier. Cliquez sur le schéma du D100H ou sur une ligne d’affectation pour examiner la commande correspondante. La section <strong>Éléments non importés</strong> indique pourquoi certaines actions ont été ignorées, notamment celles qui dépendent de modules d’extension de Studio.</li>
+          <li>Studio n’exporte pas le lien avec l’app. Utilisez <strong>Choisir une app…</strong> pour associer le nouveau profil à une app installée, ou conservez-le comme profil manuel. Choisissez <strong>Importer le profil</strong> pour l’ajouter. Pour activer un profil manuel, faites un clic droit sur sa ligne et choisissez <strong>Utiliser pour</strong> suivi du nom de l’app active, ou utilisez une action <strong>Changer de profil</strong> qui inclut les profils manuels.</li>
+        </ol>
+        <p>Dial OSS convertit les raccourcis, le texte, les commandes multimédias, les liens HTTP et HTTPS et les actions qui ouvrent des apps macOS installées. Il associe les gestes compatibles des boutons et de la molette de Studio aux commandes correspondantes du D100H. Les actions Multi Action et Multi Action Switch deviennent des macros avec une suite d’étapes et de délais. Si vous utilisez une disposition de clavier autre que la disposition américaine, vérifiez les raccourcis qui reposent sur des caractères.</p>
+        <h3 id="import-shuttle-settings">Importer les réglages Shuttle</h3>
+        <ol>
+          <li>Dans Shuttle OSS, exportez une <strong>Sauvegarde Shuttle OSS</strong> (<code>.contourshuttle</code>) depuis <strong>Fichiers de réglages</strong>.</li>
+          <li>Dans Dial OSS, ouvrez <strong>Fichiers de réglages → Importer les réglages → Sauvegarde Shuttle OSS…</strong>. Sélectionnez le modèle de Shuttle et les profils. Pour les longues listes, les boutons de sélection groupée apparaissent sous l’encadré des profils. Sur le ShuttleXpress, les boutons 1 et 5 peuvent chacun correspondre au bouton du haut ou du bas de leur côté respectif. Les ShuttlePRO v1 et v2 utilisent les quatre positions latérales.</li>
+          <li>Cliquez sur le schéma de l’un des appareils ou sur une ligne d’affectation pour voir simultanément la source et la destination. L’aperçu présente les notes à gauche et les affectations, les actions et les réglages de répétition à droite. Vérifiez les actions ignorées ou ajustées, notamment les combinaisons que le D100H ne peut pas reproduire.</li>
+          <li>L’option <strong>Remplacer les affectations de « Toutes les apps »</strong> est cochée si la sauvegarde contient des réglages par défaut pour le modèle choisi. Choisissez <strong>Importer les réglages</strong> pour appliquer ces réglages, les profils sélectionnés et les macros qu’ils utilisent. Vous pourrez tout annuler en une seule fois. Pour conserver vos réglages par défaut actuels, décochez cette option et choisissez <strong>Importer les profils</strong>.</li>
+        </ol>
+        <figure class="app-preview guide-preview">
+          <a href="images/dial-oss-shuttle-import.png">
+            <img src="images/dial-oss-shuttle-import.png" width="1372" height="1584" alt="Dans l’aperçu de l’importation du profil Premiere Pro, le bouton 6 du ShuttlePRO v2 correspond à Haut gauche et le bouton 8 à Haut droit. Les notes figurent à gauche." loading="lazy" decoding="async">
+          </a>
+        </figure>
+        <p>Sur les ShuttlePRO v1 et v2, les boutons <strong>6</strong>, <strong>7</strong> et <strong>8</strong> correspondent respectivement à <strong>Haut gauche</strong>, <strong>Haut centre</strong> et <strong>Haut droit</strong>. Les actions affectées aux boutons 1 et 4 portent la mention <strong>Ignoré</strong> dans l’aperçu.</p>
+        <p>Les commandes <strong>Jog vers la gauche</strong> et <strong>Jog vers la droite</strong> correspondent respectivement à <strong>Rotation à gauche</strong> et <strong>Rotation à droite</strong> sur le D100H. Par défaut, le menu <strong>Bague du Shuttle</strong> propose <strong>Navette virtuelle · Bascule au clic</strong>. Cette option conserve les zones et les transitions distinctes de la bague. Le geste <strong>Clic sur la molette</strong> active ou désactive la navette virtuelle. Les zones conservent les intervalles de répétition pris en charge, le défilement fluide et le maintien des raccourcis. La position centrale et les transitions conservent les répétitions dont le nombre a été défini explicitement. Vérifiez les éventuels ajustements de durée dans l’aperçu.</p>
+        <p>Vous pouvez choisir un déclencheur de la navette virtuelle, conserver le réglage par défaut du pilote ou sélectionner <strong>Actions d’appui et de rotation</strong> pour convertir les actions compatibles de la bague en <strong>Appui et rotation à gauche</strong> et <strong>Appui et rotation à droite</strong>. Pour transférer un fichier officiel Contour, importez-le dans Shuttle OSS, puis exportez une <strong>Sauvegarde Shuttle OSS</strong>.</p>
+      </section>
+
+      <section aria-labelledby="apple-intelligence">
+        <h2 id="apple-intelligence">Préparer des affectations avec Apple Intelligence</h2>
+        <ol>
+          <li>Sélectionnez un profil et ouvrez la vue <strong>Aperçu</strong>. Cliquez sur le bouton orné d’étincelles pour afficher la barre latérale « Agents et Apple Intelligence » ou choisissez <strong>Fichiers de réglages → Agents et Apple Intelligence…</strong>.</li>
+          <li>Conservez le profil actuel ou créez un <strong>Nouveau profil</strong>. Dans <strong>Point de départ</strong>, choisissez <strong>Préréglage vierge</strong> ou <strong>Hériter de « Toutes les apps »</strong>.</li>
+          <li>Décrivez les affectations souhaitées ou choisissez un exemple. Si vous cliquez sur une commande dans l’aperçu, vous pouvez la désigner par « la commande sélectionnée ». Pour un profil Premiere Pro, essayez « Mets la touche M sur le bouton en haut à droite et appelle-le “Ajouter une marque”. »</li>
+          <li>Consultez les <strong>Étapes de création du brouillon</strong> pour connaître les sources que Dial OSS vérifie et les résultats obtenus. Examinez le schéma mis à jour et les <strong>Modifications proposées</strong>. Vous pouvez affiner le même brouillon en précisant votre demande.</li>
+          <li>Choisissez <strong>Appliquer le brouillon</strong> pour enregistrer toutes les modifications en une seule opération annulable. Choisissez <strong>Rejeter le brouillon</strong> pour rétablir l’aperçu enregistré ou <strong>Recommencer</strong> pour effacer la conversation.</li>
+        </ol>
+        <p>Dans un profil d’app, demandez « Quels sont les raccourcis clavier de cette app ? » pour consulter les commandes vérifiées, les touches et les sources. Dans votre message suivant, vous pouvez désigner une option par son numéro, par exemple « Mets l’option 2 sur le bouton en haut à gauche. »</p>
+        <figure class="app-preview guide-preview">
+          <a href="images/dial-oss-apple-intelligence.png">
+            <img src="images/dial-oss-apple-intelligence.png" width="2432" height="1840" alt="Une proposition d’affectation du bouton Haut droit pour Premiere Pro s’affiche sur le schéma de l’appareil, à côté de la conversation avec l’assistant." loading="lazy" decoding="async">
+          </a>
+        </figure>
+        <p>Laissez l’app concernée ouverte pour que Dial OSS puisse vérifier les raccourcis directement dans ses menus. Dial OSS peut aussi consulter les tableaux de raccourcis dans l’aide installée avec l’app.</p>
+        <p>La création de brouillons utilise le modèle d’Apple intégré au Mac. Elle nécessite un Mac compatible doté d’une puce Apple, macOS 26 ou une version ultérieure et l’activation d’Apple Intelligence. L’aperçu, MCP et la procédure de modification par fichier JSON décrite ci-dessous sont également disponibles sur les Mac à processeur Intel et sous macOS 15.</p>
+      </section>
+
+      <section aria-labelledby="mcp-setup">
+        <a name="mcp-setup"></a>
+        <h2 id="mcp-setup">Connecter un client MCP local</h2>
+        <p>Choisissez <strong>Aide → Copier la configuration MCP</strong> pour obtenir le chemin du serveur intégré <code>dial-oss-mcp</code>. Configurez votre client pour qu’il lance ce serveur via les flux d’entrée et de sortie standard (stdio). Si vous avez installé Dial OSS dans le dossier Applications, utilisez la configuration suivante.</p>
+        <pre><code>{
+  "mcpServers": {
+    "dial-oss": {
+      "command": "/Applications/Dial OSS.app/Contents/MacOS/dial-oss-mcp"
+    }
+  }
+}</code></pre>
+        <p>Pour accéder à la compétence de création de préréglages, choisissez <strong>Aide → Afficher la compétence « dial-presets » dans le Finder</strong>. Avec le client connecté, vous pouvez examiner les profils, rechercher des raccourcis et vérifier le contenu d’une sauvegarde avant de l’appliquer depuis <strong>Fichiers de réglages</strong>. <a href="https://github.com/clementmouchet/ulanzi-dial-macOS-native-driver/blob/main/docs/MCPTools.md">Référence des outils MCP</a></p>
+      </section>
+
+      <section aria-labelledby="agent-edit-setup">
+        <a name="agent-edit-setup"></a>
+        <h2 id="agent-edit-setup">Appliquer les modifications de préréglages approuvées</h2>
+        <p>Configurez un client ACP tel qu’IntelliJ ou Zed pour qu’il exécute <code>/Applications/Dial OSS.app/Contents/MacOS/dial-oss-agent</code> avec l’argument <code>acp</code>. Le modèle d’Apple Intelligence intégré au Mac traite vos demandes en langage naturel. Consultez les modifications proposées dans le client avant d’autoriser leur application.</p>
+        <p>Pour soumettre une proposition au format JSON, exécutez la commande intégrée avec les arguments <code>prepare proposal.json</code>. Lisez le récapitulatif obtenu et transmettez son identifiant à <code>apply REVIEW_ID</code> ou à <code>discard REVIEW_ID</code>. Utilisez l’outil MCP <code>describe_preset_schema</code> pour connaître les champs JSON et les identifiants des commandes.</p>
+        <pre><code>agent="/Applications/Dial OSS.app/Contents/MacOS/dial-oss-agent"
+"$agent" prepare proposal.json
+"$agent" apply REVIEW_ID</code></pre>
+        <p>Les modifications approuvées sont enregistrées en une seule opération. Même après avoir fermé puis rouvert les réglages, vous pouvez annuler le dernier lot approuvé si les affectations correspondantes n’ont pas changé. Si vous avez modifié les affectations après l’exécution de <code>prepare</code>, soumettez à nouveau la proposition pour obtenir un récapitulatif à jour.</p>
+      </section>
+
+      <section aria-labelledby="undo-and-redo">
+        <h2 id="undo-and-redo">Annuler et rétablir</h2>
+        <p>Utilisez <strong>Édition → Annuler</strong> ou <strong>Rétablir</strong> pour les modifications d’affectations, de macros, de profils et de préférences du pilote, ainsi que pour les importations de réglages. Le menu précise l’opération concernée. Tout le texte saisi dans un champ d’affectation avant de quitter ce champ compte pour une seule modification.</p>
+      </section>
+
+      <section aria-labelledby="set-standby-and-sleep-timers">
+        <h2 id="set-standby-and-sleep-timers">Régler les délais de mise en veille</h2>
+        <p>Une fois le D100H connecté, ouvrez <strong>Réglages du pilote… → Ulanzi D100H</strong>. Les deux délais s’appliquent à l’appareil, quel que soit le profil.</p>
+        <ul>
+          <li>Le <strong>Délai de mise en veille</strong> détermine la durée d’inactivité avant la mise en veille du D100H. Si l’appareil ne détecte pas les premiers crans de rotation après une pause, essayez un délai plus long ou choisissez <strong>Désactivé</strong>.</li>
+          <li>Le <strong>Délai de mise en veille prolongée</strong> détermine la durée d’inactivité avant que le D100H ne réduise davantage sa consommation d’énergie.</li>
+        </ul>
+        <p>L’option <strong>Désactivé</strong> ne s’applique qu’au délai concerné. Dial OSS lit les deux délais à la connexion du D100H et vérifie chaque modification en relisant la valeur sur l’appareil.</p>
+      </section>
+
+      <section aria-labelledby="run-at-login">
+        <h2 id="run-at-login">Démarrer à l’ouverture de session</h2>
+        <p>Dans Dial OSS, choisissez <strong>Réglages du pilote…</strong> et activez <strong>Lancer à l’ouverture de session</strong> pour que <strong>Dial OSS Driver</strong> démarre lorsque vous ouvrez une session. La fermeture de la fenêtre des réglages met fin à la session d’édition. En arrière-plan, <strong>Dial OSS Driver</strong> maintient la connexion avec le D100H, exécute les actions affectées aux commandes et reste à l’écoute du raccourci global des réglages.</p>
+        <p>Dans <strong>Réglages du pilote…</strong>, réglez <strong>Afficher l’icône dans la barre des menus</strong> sur <strong>Lorsque le D100H est connecté</strong> (par défaut), <strong>Toujours</strong> ou <strong>Jamais</strong>. Le menu indique l’état de la connexion, le profil actif et le pourcentage de batterie lorsque le D100H le transmet. Il permet aussi d’accéder aux réglages de Dial OSS et aux réglages Bluetooth. Sous <strong>Apparence</strong>, choisissez <strong>D100H</strong> ou <strong>Molette seule</strong> séparément pour le Dock et pour la barre des menus. Par défaut, les deux utilisent l’icône <strong>Molette seule</strong>.</p>
+        <p>Si le D100H est déconnecté, ouvrez <strong>Dial OSS</strong> depuis le Dock ou le dossier Applications pour accéder aux réglages. Lorsque le pilote est en cours d’exécution, vous pouvez aussi utiliser le raccourci global des réglages, <strong>Contrôle–Option–Commande–D</strong> par défaut. Pour le modifier, ouvrez <strong>Réglages du pilote…</strong>. Choisissez <strong>Aide → Aide de Dial OSS</strong> pour consulter le guide hors ligne.</p>
+        <p>Pour arrêter le pilote, choisissez <strong>Quitter le pilote</strong> dans la barre des menus. Si l’icône est masquée, réglez d’abord <strong>Afficher l’icône dans la barre des menus</strong> sur <strong>Toujours</strong> dans <strong>Réglages du pilote…</strong>. Pour relancer le pilote, rouvrez <strong>Dial OSS</strong> ou, si les réglages sont encore ouverts, choisissez <strong>Reconnecter</strong> dans <strong>Réglages du pilote…</strong>.</p>
+      </section>
+
+      <section aria-labelledby="remove-dial-oss">
+        <h2 id="remove-dial-oss">Désinstaller Dial OSS</h2>
+        <p>Dans <strong>Réglages du pilote…</strong>, désactivez <strong>Lancer à l’ouverture de session</strong> si cette option est activée. Si l’icône est masquée, réglez <strong>Afficher l’icône dans la barre des menus</strong> sur <strong>Toujours</strong>. Choisissez <strong>Quitter le pilote</strong> dans la barre des menus, fermez les réglages, puis placez <strong>Dial OSS</strong> dans la corbeille. Dans les réglages Confidentialité et sécurité de macOS, vous pouvez supprimer <strong>Dial OSS Driver</strong> des listes Accessibilité et Bluetooth.</p>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <p>Dial OSS est un projet indépendant de Clément Mouchet, sans affiliation avec Ulanzi.</p>
+      <a href="https://github.com/clementmouchet/ulanzi-dial-macOS-native-driver/blob/main/LICENSE">Licence MIT</a>
+    </div>
+  </footer>
+</body>
+</html>

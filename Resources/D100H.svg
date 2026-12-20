@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 528 583" width="528" height="583" role="img" aria-labelledby="title description" color="#191d21">
+  <title id="title">Ulanzi D100H</title>
+  <desc id="description">Top view with three face buttons, four side buttons and a clickable dial that turns left or right.</desc>
+  <defs>
+    <path id="grip-sector" d="M150 0H155 M149.794 7.85L154.788 8.112 M149.178 15.679L154.151 16.202
+                              M148.153 23.465L153.092 24.247 M146.722 31.187L151.613 32.226 M144.889 38.823L149.719 40.117
+                              M142.658 46.353L147.414 47.898 M140.037 53.755L144.705 55.547 M137.032 61.01L141.6 63.044
+                              M133.651 68.099L138.106 70.369"/>
+  </defs>
+  <path id="body" d="M58 2H470Q515 3 515 53V523Q515 582 467 581H61Q13 582 13 523V53Q13 3 58 2Z" fill="currentColor" fill-opacity=".045" stroke="currentColor" stroke-opacity=".30" stroke-width="3"/>
+  <path id="face-seam" d="M14 161H514" stroke="currentColor" stroke-opacity=".30" stroke-width="2.5"/>
+  <g id="buttons" fill="currentColor" fill-opacity=".065" stroke="currentColor" stroke-opacity=".34" stroke-width="2.5" stroke-linejoin="round">
+    <path id="top-left" d="M176 9H59Q21 10 20 52V149Q20 155 26 155H176Z"/>
+    <rect id="top-middle" x="181" y="9" width="166" height="146" rx="3"/>
+    <use id="top-right" href="#top-left" transform="translate(528) scale(-1 1)"/>
+    <path id="upper-left" d="M15 172H4Q7 196 3 283Q2 290 7 291H15Z"/>
+    <use id="upper-right" href="#upper-left" transform="translate(528) scale(-1 1)"/>
+    <path id="lower-left" d="M15 306H7Q4 306 4 314Q7 393 2 429H15Z"/>
+    <use id="lower-right" href="#lower-left" transform="translate(528) scale(-1 1)"/>
+  </g>
+  <rect id="middle-key-bump" x="231" y="28" width="66" height="8" rx="4" fill="currentColor" fill-opacity=".27"/>
+  <circle id="indicator" cx="403" cy="196" r="7" fill="currentColor" fill-opacity=".10" stroke="currentColor" stroke-opacity=".39" stroke-width="2.5"/>
+  <g id="wheel">
+    <circle id="dial" stroke="currentColor" cx="264" cy="370" r="157" fill="currentColor" fill-opacity=".08" stroke-opacity=".42" stroke-width="3"/>
+    <circle id="rim" stroke="currentColor" cx="264" cy="370" r="147" fill="none" stroke-opacity=".30" stroke-width="2"/>
+    <g id="grip" stroke="currentColor" stroke-opacity=".26" stroke-width="2.5" stroke-linecap="round" transform="translate(264 370)">
+      <use href="#grip-sector"/>
+      <use href="#grip-sector" transform="rotate(30)"/>
+      <use href="#grip-sector" transform="rotate(60)"/>
+      <use href="#grip-sector" transform="rotate(90)"/>
+      <use href="#grip-sector" transform="rotate(120)"/>
+      <use href="#grip-sector" transform="rotate(150)"/>
+      <use href="#grip-sector" transform="rotate(180)"/>
+      <use href="#grip-sector" transform="rotate(210)"/>
+      <use href="#grip-sector" transform="rotate(240)"/>
+      <use href="#grip-sector" transform="rotate(270)"/>
+      <use href="#grip-sector" transform="rotate(300)"/>
+      <use href="#grip-sector" transform="rotate(330)"/>
+    </g>
+    <circle id="thumb-well" stroke="currentColor" cx="264" cy="287" r="33" fill="currentColor" fill-opacity=".10" stroke-opacity=".30" stroke-width="2"/>
+    <path id="turn-directions" stroke="currentColor" d="M152 358L144 366L152 374M376 358L384 366L376 374" fill="none" stroke-opacity=".64" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="button-labels" fill="currentColor" fill-opacity=".64" font-family="system-ui, sans-serif" font-size="23" font-weight="600" text-anchor="middle">
+    <text x="98" y="90">Top Left</text>
+    <text x="264" y="90">Top Middle</text>
+    <text x="430" y="90">Top Right</text>
+    <text x="20" y="226" text-anchor="start">Upper</text>
+    <text x="20" y="254" text-anchor="start">Left</text>
+    <text x="508" y="226" text-anchor="end">Upper</text>
+    <text x="508" y="254" text-anchor="end">Right</text>
+    <text x="20" y="362" text-anchor="start">Lower</text>
+    <text x="20" y="390" text-anchor="start">Left</text>
+    <text x="508" y="362" text-anchor="end">Lower</text>
+    <text x="508" y="390" text-anchor="end">Right</text>
+    <text x="264" y="378">Dial Click</text>
+  </g>
+</svg>

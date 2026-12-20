@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Ulanzi D100H dial</title>
+  <defs>
+    <linearGradient id="housing" x1="0" y1="0" x2=".65" y2="1">
+      <stop stop-color="#A7AEB4"/>
+      <stop offset=".54" stop-color="#858D94"/>
+      <stop offset="1" stop-color="#626B74"/>
+    </linearGradient>
+    <linearGradient id="housingEdge" x1="0" y1="0" x2=".6" y2="1">
+      <stop stop-color="#C3C9CE"/>
+      <stop offset=".45" stop-color="#949DA4"/>
+      <stop offset="1" stop-color="#4E5861"/>
+    </linearGradient>
+    <path id="plate" d="M512 94C269 94 204 94 149 149S94 269 94 512s0 308 55 363 120 55 363 55 308 0 363-55 55-120 55-363 0-308-55-363-120-55-363-55Z"/>
+    <!-- Device colours converted from the Core Graphics Generic RGB profile to sRGB. -->
+    <linearGradient id="rim" x2=".5" y2="1">
+      <stop stop-color="#868E94"/>
+      <stop offset=".33333" stop-color="#434B51"/>
+      <stop offset=".66667" stop-color="#24292F"/>
+      <stop offset="1" stop-color="#565E65"/>
+    </linearGradient>
+    <linearGradient id="faceEdge" x2=".5" y2="1">
+      <stop stop-color="#BFC6CC"/>
+      <stop offset=".33333" stop-color="#636B72"/>
+      <stop offset=".66667" stop-color="#343A40"/>
+      <stop offset="1" stop-color="#667078"/>
+    </linearGradient>
+    <linearGradient id="face" x2=".5" y2="1">
+      <stop stop-color="#656D74"/>
+      <stop offset=".5" stop-color="#464E56"/>
+      <stop offset="1" stop-color="#30383F"/>
+    </linearGradient>
+    <linearGradient id="wellLip" x2=".5" y2="1">
+      <stop stop-color="#22282D"/>
+      <stop offset=".5" stop-color="#3B444B"/>
+      <stop offset="1" stop-color="#919BA3"/>
+    </linearGradient>
+    <radialGradient id="well" gradientUnits="userSpaceOnUse" cx="0" cy="-528" r="225" fx="-95" fy="-378">
+      <stop stop-color="#879199"/>
+      <stop offset=".33333" stop-color="#56616A"/>
+      <stop offset=".66667" stop-color="#30383F"/>
+      <stop offset="1" stop-color="#20252B"/>
+    </radialGradient>
+    <radialGradient id="dialShadow" gradientUnits="userSpaceOnUse" cx="0" cy="45" r="1128">
+      <stop offset="0.8488" stop-color="#10151B" stop-opacity=".51"/>
+      <stop offset="0.9054" stop-color="#10151B" stop-opacity=".185"/>
+      <stop offset="0.9242" stop-color="#10151B" stop-opacity=".093"/>
+      <stop offset="0.9430" stop-color="#10151B" stop-opacity=".039"/>
+      <stop offset="0.9619" stop-color="#10151B" stop-opacity=".013"/>
+      <stop offset="1" stop-color="#10151B" stop-opacity="0"/>
+    </radialGradient>
+    <path id="grip-sector" d="M951 0H993 M949.504 53.323L991.438 55.678 M945.02 106.478L986.756 111.181
+                              M937.563 159.298L978.97 166.334 M927.156 211.617L968.103 220.963 M913.832 263.271L954.191 274.898
+                              M897.633 314.095L937.276 327.967"/>
+  </defs>
+  <use href="#plate" transform="translate(0 12)" fill="#0E1012" opacity=".24"/>
+  <use href="#plate" fill="url(#housing)" stroke="url(#housingEdge)" stroke-width="8"/>
+  <g transform="translate(512 506) scale(.338)">
+    <circle cy="45" r="1128" fill="url(#dialShadow)"/>
+    <circle r="1000" fill="url(#rim)" stroke="#21252B" stroke-width="9"/>
+    <g stroke="#171B1E" stroke-opacity=".65" stroke-width="15">
+      <use href="#grip-sector"/>
+      <use href="#grip-sector" transform="rotate(22.5)"/>
+      <use href="#grip-sector" transform="rotate(45)"/>
+      <use href="#grip-sector" transform="rotate(67.5)"/>
+      <use href="#grip-sector" transform="rotate(90)"/>
+      <use href="#grip-sector" transform="rotate(112.5)"/>
+      <use href="#grip-sector" transform="rotate(135)"/>
+      <use href="#grip-sector" transform="rotate(157.5)"/>
+      <use href="#grip-sector" transform="rotate(180)"/>
+      <use href="#grip-sector" transform="rotate(202.5)"/>
+      <use href="#grip-sector" transform="rotate(225)"/>
+      <use href="#grip-sector" transform="rotate(247.5)"/>
+      <use href="#grip-sector" transform="rotate(270)"/>
+      <use href="#grip-sector" transform="rotate(292.5)"/>
+      <use href="#grip-sector" transform="rotate(315)"/>
+      <use href="#grip-sector" transform="rotate(337.5)"/>
+    </g>
+    <circle r="944" fill="url(#faceEdge)"/>
+    <circle r="930" fill="url(#face)"/>
+    <circle cy="-528" r="214" fill="url(#wellLip)"/>
+    <circle cy="-528" r="202" fill="url(#well)"/>
+  </g>
+</svg>
