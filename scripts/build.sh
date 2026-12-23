@@ -110,7 +110,8 @@ if [[ "$driver_target" != "$deployment_target" ]]; then
     exit 1
 fi
 
-cp "$root/Resources/AppIcon.icns" "$root/Resources/AppIconDial.icns" "$template/Contents/Resources/"
+cp "$root/Resources/AppIcon.icns" "$root/Resources/AppIconDial.icns" \
+    "$root/Resources/D100H.svg" "$template/Contents/Resources/"
 cp "$root/Resources/AppIconDial.icns" "$driver_template/Contents/Resources/"
 plutil -insert CFBundleIconFile -string AppIconDial "$template/Contents/Info.plist"
 if [[ -f "$root/LICENSE" ]]; then
@@ -147,7 +148,7 @@ for localization in "$root/Resources/Localizations/"*.lproj; do
         translated_help="$help_contents/Resources/$locale_dir"
         mkdir -p "$translated_help"
         cp "$localization/guide.html" "$translated_help/"
-        for asset in site.css index.html images; do
+        for asset in site.css index.html dial-preview.js images; do
             ln -s "../en.lproj/$asset" "$translated_help/$asset"
         done
     fi

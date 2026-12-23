@@ -10,7 +10,7 @@ struct KeyboardModifiers: OptionSet, Codable, Hashable {
     static let command = Self(rawValue: CGEventFlags.maskCommand.rawValue)
 
     static let choices: [(flag: Self, symbol: String, title: String)] = [
-        (.control, "⌃", String(localized: "Control", comment: "Control modifier key.")),
+        (.control, "⌃", String(localized: "keyboard.control", defaultValue: "Control", comment: "Control modifier key.")),
         (.option, "⌥", String(localized: "Option", comment: "Option modifier key.")),
         (.shift, "⇧", String(localized: "Shift", comment: "Shift modifier key.")),
         (.command, "⌘", String(localized: "Command", comment: "Command modifier key."))

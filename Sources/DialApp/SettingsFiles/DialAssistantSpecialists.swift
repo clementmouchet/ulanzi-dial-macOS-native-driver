@@ -1303,13 +1303,13 @@ enum DialAssistantSpecialists {
     private static func clarificationText(_ reason: Planner.ClarificationReason, language: String?) -> String {
         let language = language?.lowercased().split(whereSeparator: { $0 == "-" || $0 == "_" }).first
         return switch (reason, language) {
-        case (.missingControl, "fr"): "Quel contrôle dois-je modifier ?"
-        case (.missingAction, "fr"): "Que doit faire le contrôle ?"
-        case (.missingProfile, "fr"): "Quel profil dois-je utiliser ?"
-        case (.missingApp, "fr"): "À quelle application le profil doit-il être associé ?"
-        case (.ambiguousShortcut, "fr"): "Quel raccourci dois-je utiliser parmi ces options ?"
-        case (.incompatibleControl, "fr"): "Ce contrôle ne peut pas utiliser cette affectation. Quel contrôle dois-je utiliser ?"
-        case (.unverifiedShortcut, "fr"): "Je n’ai pas pu vérifier le raccourci. Quelles touches dois-je utiliser ?"
+        case (.missingControl, "fr"): "Quelle commande dois-je modifier ?"
+        case (.missingAction, "fr"): "Quelle action la commande doit-elle exécuter ?"
+        case (.missingProfile, "fr"): "Quel profil dois-je utiliser ?"
+        case (.missingApp, "fr"): "À quelle app dois-je associer le profil ?"
+        case (.ambiguousShortcut, "fr"): "Lequel de ces raccourcis dois-je utiliser ?"
+        case (.incompatibleControl, "fr"): "Cette commande n’accepte pas l’affectation demandée. Quelle commande dois-je utiliser ?"
+        case (.unverifiedShortcut, "fr"): "Je n’ai pas pu vérifier ce raccourci. Quelles touches la commande doit-elle envoyer ?"
         case (.missingControl, "es"): "¿Qué control debo cambiar?"
         case (.missingAction, "es"): "¿Qué debe hacer el control?"
         case (.missingProfile, "es"): "¿Qué perfil debo usar?"

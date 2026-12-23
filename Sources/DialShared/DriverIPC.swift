@@ -7,6 +7,7 @@ enum DriverCommand: Codable {
     case updateMappings(DialMappings)
     case reconnect
     case setHaptics(Bool)
+    case setHapticsMode(D100HHapticsMode)
     case setTimer(D100HTimer, seconds: UInt32)
     case requestAccessibility
     case restartForAccessibility

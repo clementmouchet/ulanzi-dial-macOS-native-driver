@@ -17,15 +17,18 @@ protocol D100HLink: AnyObject {
 final class D100HDriver {
     private let bluetooth: any D100HLink
     private let usb: any D100HLink
-    private let clock = ContinuousClock()
+    private let now: () -> ContinuousClock.Instant
     private var running = false
     private var bluetoothStarted = false
     private var heartbeatActivity: NSObjectProtocol?
     private var infoRequests: [D100HProtocol.Command] = []
     private var deviceTimers: [D100HTimer: D100HTimerSync] = [:]
+    private var hapticsMode: D100HHapticsMode?
+    private var virtualShuttleActive = false
     private var expectsHapticsRead = false
+    private var retryHapticsReadAt: ContinuousClock.Instant?
     private var hapticsWrite: HapticsWrite?
-    private var timedOutHaptics: Bool?
+    private var hapticsWriteTimedOut = false
 
     private struct HapticsWrite {
         let enabled: Bool
@@ -42,9 +45,12 @@ final class D100HDriver {
     var onStatus: ((D100HStatus) -> Void)?
     var onEvent: ((D100HEvent) -> Void)?
 
-    init(bluetooth: any D100HLink, usb: any D100HLink) {
+    init(bluetooth: any D100HLink, usb: any D100HLink, hapticsMode: D100HHapticsMode? = nil,
+         now: @escaping () -> ContinuousClock.Instant = { .now }) {
         self.bluetooth = bluetooth
         self.usb = usb
+        self.hapticsMode = hapticsMode
+        self.now = now
         observe(bluetooth, transport: .bluetooth)
         observe(usb, transport: .usb)
     }
@@ -79,6 +85,13 @@ final class D100HDriver {
     }
 
     func stop() {
+        if hapticsMode == .virtualShuttleOnly {
+            setVirtualShuttleActive(false)
+            // After shutdown there won't be an acknowledgement to release a queued exit.
+            if let write = hapticsWrite, write.sent, write.enabled {
+                _ = send(.setHaptics(false))
+            }
+        }
         running = false
         usb.stop()
         if bluetoothStarted { bluetooth.stop() }
@@ -97,9 +110,11 @@ final class D100HDriver {
         heartbeatActivity = nil
         infoRequests.removeAll()
         deviceTimers.removeAll()
+        virtualShuttleActive = false
         expectsHapticsRead = false
+        retryHapticsReadAt = nil
         hapticsWrite = nil
-        timedOutHaptics = nil
+        hapticsWriteTimedOut = false
     }
 
     private func connectionChanged(_ transport: D100HTransport, state: D100HConnection, name: String?) {
@@ -142,7 +157,7 @@ final class D100HDriver {
         infoRequests = [.readFirmwareVersion, .readHaptics]
         if transport == .usb { infoRequests.append(.readBattery) }
         for timer in D100HTimer.allCases {
-            deviceTimers[timer] = D100HTimerSync(timer, now: clock.now)
+            deviceTimers[timer] = D100HTimerSync(timer, now: now())
         }
         status.connection = .connected
         flushPendingWrites()
@@ -153,53 +168,85 @@ final class D100HDriver {
         return (transport == .usb ? usb : bluetooth).send(command)
     }
 
-    func setHaptics(_ enabled: Bool) -> Bool {
-        guard status.connection == .connected else { return false }
-        if let hapticsWrite { return hapticsWrite.enabled == enabled }
-        if status.haptics == enabled, status.hapticsUpdateFailed != true { return true }
+    func setHapticsMode(_ mode: D100HHapticsMode) -> Bool {
+        guard status.connection == .connected, let enabled = status.haptics else { return false }
+        hapticsMode = mode
+        updateHaptics(confirmed: enabled)
+        return true
+    }
 
-        timedOutHaptics = nil
-        hapticsWrite = HapticsWrite(enabled: enabled, deadline: clock.now.advanced(by: .seconds(3)))
+    func setVirtualShuttleActive(_ active: Bool) {
+        guard status.connection == .connected, active != virtualShuttleActive else { return }
+        virtualShuttleActive = active
+        if hapticsMode == .virtualShuttleOnly, let enabled = status.haptics {
+            updateHaptics(confirmed: enabled)
+        }
+    }
+
+    private func updateHaptics(confirmed enabled: Bool) {
+        // Respect the dial's own setting until the user explicitly chooses a mode.
+        let mode = hapticsMode ?? (enabled ? .on : .off)
+        let target = mode.isEnabled(virtualShuttleActive: virtualShuttleActive)
+        // An unsent request can be replaced or cancelled. Once sent, keep the latest
+        // target pending and reconcile it as soon as the dial replies.
+        if hapticsWrite?.sent != true {
+            if target == enabled, !hapticsWriteTimedOut {
+                hapticsWrite = nil
+            } else if hapticsWrite?.enabled != target {
+                hapticsWrite = HapticsWrite(enabled: target, deadline: now() + .seconds(3))
+            }
+        }
         var updated = status
-        updated.pendingHaptics = enabled
+        updated.hapticsMode = mode
+        updated.haptics = enabled
+        updated.pendingHaptics = hapticsWrite == nil ? nil : target
         updated.hapticsUpdateFailed = nil
         status = updated
-        flushPendingWrites()
-        return true
+        if hapticsWrite != nil { flushPendingWrites() }
     }
 
     func setTimer(_ timer: D100HTimer, seconds: UInt32) -> Bool {
         guard status.connection == .connected,
-              deviceTimers[timer]?.set(seconds, now: clock.now) == true else { return false }
+              deviceTimers[timer]?.set(seconds, now: now()) == true else { return false }
         flushTimers()
         return true
     }
 
     private func flushPendingWrites() {
-        if let write = hapticsWrite {
-            if clock.now >= write.deadline {
+        if let write = hapticsWrite, now() >= write.deadline {
+            if write.sent { hapticsWriteTimedOut = true }
+            if let target = status.pendingHaptics, target != write.enabled {
+                // The old command may have taken effect even if its acknowledgement was lost.
+                hapticsWrite = HapticsWrite(enabled: target, deadline: now() + .seconds(3))
+            } else {
                 hapticsWrite = nil
-                if write.sent {
-                    timedOutHaptics = write.enabled
-                    infoRequests.append(.readHaptics)
-                }
+                if hapticsWriteTimedOut { infoRequests.append(.readHaptics) }
                 var updated = status
                 updated.pendingHaptics = nil
                 updated.hapticsUpdateFailed = true
                 status = updated
-            } else if !write.sent, send(.setHaptics(write.enabled)) {
-                hapticsWrite?.sent = true
-                // A read issued before this write can describe the previous setting.
-                expectsHapticsRead = false
-                infoRequests.removeAll { request in
-                    if case .readHaptics = request { return true }
-                    return false
-                }
             }
+        }
+        if let write = hapticsWrite, !write.sent, send(.setHaptics(write.enabled)) {
+            hapticsWrite?.sent = true
+            // A read issued before this write can describe the previous setting.
+            expectsHapticsRead = false
+            retryHapticsReadAt = nil
+            infoRequests.removeAll { request in
+                if case .readHaptics = request { return true }
+                return false
+            }
+        }
+        // A missing initial reading would otherwise disable automatic switching until reconnect.
+        if let retryHapticsReadAt, now() >= retryHapticsReadAt, send(.readHaptics) {
+            self.retryHapticsReadAt = nil
         }
         while let request = infoRequests.first, send(request) {
             infoRequests.removeFirst()
-            if case .readHaptics = request { expectsHapticsRead = true }
+            if case .readHaptics = request {
+                expectsHapticsRead = true
+                retryHapticsReadAt = now() + .seconds(3)
+            }
         }
         if deviceTimers.values.contains(where: \.needsService) { flushTimers() }
     }
@@ -208,7 +255,7 @@ final class D100HDriver {
         var updated = status
         for timer in D100HTimer.allCases {
             guard var sync = deviceTimers[timer] else { continue }
-            sync.flush(now: clock.now) { send($0) }
+            sync.flush(now: now()) { send($0) }
             deviceTimers[timer] = sync
             updated.setTimer(timer, seconds: sync.seconds, update: sync.update)
         }
@@ -229,20 +276,26 @@ final class D100HDriver {
         case .haptics(let enabled):
             guard expectsHapticsRead else { return }
             expectsHapticsRead = false
-            var updated = status
-            updated.haptics = enabled
-            if timedOutHaptics == enabled { updated.hapticsUpdateFailed = nil }
-            timedOutHaptics = nil
-            status = updated
+            retryHapticsReadAt = nil
+            let recovering = hapticsWriteTimedOut
+            hapticsWriteTimedOut = false
+            if recovering, hapticsWrite == nil {
+                // Report a failed change without repeatedly writing a rejected setting.
+                var updated = status
+                updated.haptics = enabled
+                let target = hapticsMode?.isEnabled(virtualShuttleActive: virtualShuttleActive)
+                updated.hapticsUpdateFailed = target == enabled ? nil : true
+                status = updated
+            } else {
+                updateHaptics(confirmed: enabled)
+            }
         case .hapticsAcknowledged(let enabled):
             guard let write = hapticsWrite, write.sent, write.enabled == enabled else { return }
             hapticsWrite = nil
-            var updated = status
-            updated.haptics = enabled
-            updated.pendingHaptics = nil
-            status = updated
+            hapticsWriteTimedOut = false
+            updateHaptics(confirmed: enabled)
         case .timer(let timer, _), .timerAcknowledged(let timer, _):
-            deviceTimers[timer]?.receive(message, now: clock.now)
+            deviceTimers[timer]?.receive(message, now: now())
             flushTimers()
         }
     }

@@ -35,6 +35,7 @@ enum SharedDriverSettings {
     static let shortcutKey = "settingsShortcut"
     static let menuBarVisibilityKey = "menuBarVisibility"
     static let menuBarIconKey = "menuBarIconChoice"
+    static let hapticsModeKey = "hapticsMode"
     static let profileSwitchOverlayKey = "showProfileSwitchOverlay"
     static let virtualShuttleOverlayAppearanceKey = "virtualShuttleOverlayAppearance"
     static var defaults: UserDefaults { UserDefaults(suiteName: appIdentifier) ?? .standard }

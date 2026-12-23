@@ -3,7 +3,11 @@ import AppKit
 @MainActor
 final class DialDriverRuntime {
     private let bluetooth = D100HBluetooth()
-    private lazy var device = D100HDriver(bluetooth: bluetooth, usb: D100HUSB(interface: D100HUSBHID()))
+    private let defaults: UserDefaults
+    private lazy var device = D100HDriver(
+        bluetooth: bluetooth, usb: D100HUSB(interface: D100HUSBHID()),
+        hapticsMode: defaults.string(forKey: SharedDriverSettings.hapticsModeKey).flatMap(D100HHapticsMode.init(rawValue:))
+    )
     private let updates = DriverStatusPublisher()
     private let output = ActionOutput()
     private let smoothScroller = SmoothScroller()
@@ -34,6 +38,10 @@ final class DialDriverRuntime {
         didSet {
             let position = virtualShuttle.position
             if oldValue.position != position {
+                // Center is still part of the session. Only entry and exit change the detents.
+                if oldValue.position == nil || position == nil {
+                    device.setVirtualShuttleActive(position != nil)
+                }
                 onVirtualShuttlePositionChange?(position)
                 updates.changed()
             }
@@ -120,6 +128,7 @@ final class DialDriverRuntime {
     }
 
     init(defaults: UserDefaults = SharedDriverSettings.defaults) {
+        self.defaults = defaults
         showsProfileSwitchOverlay = defaults.bool(forKey: SharedDriverSettings.profileSwitchOverlayKey)
         var initial = DialMappings()
         if let saved = defaults.object(forKey: SharedDriverSettings.mappingsKey) {
@@ -232,8 +241,10 @@ final class DialDriverRuntime {
         device.retry()
     }
 
-    func setHaptics(_ enabled: Bool) -> Bool {
-        device.setHaptics(enabled)
+    func setHapticsMode(_ mode: D100HHapticsMode) -> Bool {
+        guard device.setHapticsMode(mode) else { return false }
+        defaults.set(mode.rawValue, forKey: SharedDriverSettings.hapticsModeKey)
+        return true
     }
 
     func setTimer(_ timer: D100HTimer, seconds: UInt32) -> Bool {

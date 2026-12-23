@@ -206,7 +206,6 @@
 "Connecting to D100H" = "Connecting to D100H";
 "Connection" = "Connection";
 "Continuous ring scrolling becomes smooth scrolling per press-and-turn step." = "Continuous ring scrolling becomes smooth scrolling per press-and-turn step.";
-/* Control modifier key. */
 "Control" = "Control";
 "Control Center" = "Control Center";
 "Control mappings" = "Control mappings";
@@ -477,6 +476,7 @@
 "Notification Center" = "Notification Center";
 "OK" = "OK";
 "Off" = "Off";
+"On" = "On";
 "Once Only" = "Once Only";
 "Open Accessibility…" = "Open Accessibility…";
 "Open Application" = "Open Application";
@@ -856,6 +856,7 @@
 "Use a shorter message and send one group of mappings at a time." = "Use a shorter message and send one group of mappings at a time.";
 "Use for %@" = "Use for %@";
 "Virtual Shuttle" = "Virtual Shuttle";
+"Virtual Shuttle Only" = "Virtual Shuttle Only";
 "Virtual Shuttle Trigger" = "Virtual Shuttle Trigger";
 "Virtual Shuttle activation" = "Virtual Shuttle activation";
 "Virtual Shuttle reserves one of these controls in this profile." = "Virtual Shuttle reserves one of these controls in this profile.";
@@ -897,6 +898,8 @@
 "You can edit your mappings and enable access later." = "You can edit your mappings and enable access later.";
 /* Numeric keypad Clear key. */
 "keyboard.clear" = "Clear";
+/* Control modifier key. */
+"keyboard.control" = "Control";
 /* Delete key. */
 "keyboard.delete" = "Delete";
 /* Help key. */

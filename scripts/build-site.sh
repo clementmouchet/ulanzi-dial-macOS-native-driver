@@ -16,6 +16,7 @@ intel_download="downloads/dial-oss-intel.dmg"
 
 mkdir -p "$output/images"
 cp "$root/site/guide.html" "$root/site/site.css" "$root/site/dial-preview.js" "$output/"
+cp -L "$root/site/images/dial-oss-icon.svg" "$output/images/"
 cp "$root/site/images/"dial-oss-{settings,macros,combinations,virtual-shuttle,shuttle-import,profile-preview,apple-intelligence}.png "$output/images/"
 : > "$output/.nojekyll"
 

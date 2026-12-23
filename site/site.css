@@ -85,24 +85,11 @@ button { color: inherit; font: inherit; }
 }
 .brand:hover { color: var(--text); }
 .brand-icon {
-  display: grid;
-  place-items: center;
-  width: 2rem;
+  /* Allow for the transparent margin around the macOS icon. */
+  width: 2.5rem;
+  margin-inline: -0.25rem;
   aspect-ratio: 1;
-  border-radius: 0.52rem;
-  background: linear-gradient(147deg, #a7aeb4, #858d94 47%, #626b74 86%);
-  box-shadow: inset 0 1px rgb(255 255 255 / 0.25), var(--shadow);
-}
-.brand-icon::after {
-  width: 62%;
-  aspect-ratio: 1;
-  border: 1px solid #8797b0;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle farthest-side at 50% 23%, #27313f 10%, #78899f 14%, transparent 15%),
-    radial-gradient(circle at 38% 25%, #b7c5da, #708198 55%, #344156 90%);
-  box-shadow: 0 1px 3px #131925;
-  content: "";
+  background: url("images/dial-oss-icon.svg") center / contain no-repeat;
 }
 .topbar nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(0.75rem, 3vw, 2rem); }
 .topbar nav a { display: grid; min-height: 2.75rem; place-items: center; color: var(--muted); font-size: 0.93rem; text-decoration: none; }

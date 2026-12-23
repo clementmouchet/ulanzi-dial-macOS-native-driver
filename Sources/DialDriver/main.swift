@@ -97,7 +97,9 @@ private final class DriverDelegate: NSObject, NSApplicationDelegate, NSMenuDeleg
         case .reconnect:
             runtime.reconnect()
         case .setHaptics(let enabled):
-            guard runtime.setHaptics(enabled) else {
+            return handle(.setHapticsMode(enabled ? .on : .off))
+        case .setHapticsMode(let mode):
+            guard runtime.setHapticsMode(mode) else {
                 return statusResponse(error: String(localized: "The dial isn’t ready to change haptic feedback."))
             }
         case .setTimer(let timer, let seconds):

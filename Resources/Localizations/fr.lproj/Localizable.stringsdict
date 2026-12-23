@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%lld lines</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@lines@</string>
+		<key>lines</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld ligne</string>
+			<key>other</key>
+			<string>%lld lignes</string>
+		</dict>
+	</dict>
+	<key>%lld lines per step</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@lines@</string>
+		<key>lines</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld ligne par cran</string>
+			<key>other</key>
+			<string>%lld lignes par cran</string>
+		</dict>
+	</dict>
+	<key>%lld macros</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@macros@</string>
+		<key>macros</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld macro</string>
+			<key>other</key>
+			<string>%lld macros</string>
+		</dict>
+	</dict>
+	<key>%lld pixels per step</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@pixels@</string>
+		<key>pixels</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld pixel par cran</string>
+			<key>other</key>
+			<string>%lld pixels par cran</string>
+		</dict>
+	</dict>
+	<key>%lld points</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@points@</string>
+		<key>points</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld point</string>
+			<key>other</key>
+			<string>%lld points</string>
+		</dict>
+	</dict>
+	<key>%lld profiles</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@profiles@</string>
+		<key>profiles</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld profil</string>
+			<key>other</key>
+			<string>%lld profils</string>
+		</dict>
+	</dict>
+	<key>%lld repetitions</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@repetitions@</string>
+		<key>repetitions</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld répétition</string>
+			<key>other</key>
+			<string>%lld répétitions</string>
+		</dict>
+	</dict>
+	<key>Every %lld seconds</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@interval@</string>
+		<key>interval</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Toutes les secondes</string>
+			<key>other</key>
+			<string>Toutes les %lld secondes</string>
+		</dict>
+	</dict>
+	<key>Imported %lld Shuttle profiles and All Applications mappings.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@profiles@</string>
+		<key>profiles</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld profil Shuttle et les affectations de « Toutes les apps » ont été importés.</string>
+			<key>other</key>
+			<string>%lld profils Shuttle et les affectations de « Toutes les apps » ont été importés.</string>
+		</dict>
+	</dict>
+	<key>Imported %lld Shuttle profiles.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@profiles@</string>
+		<key>profiles</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld profil Shuttle importé.</string>
+			<key>other</key>
+			<string>%lld profils Shuttle importés.</string>
+		</dict>
+	</dict>
+	<key>Merging adds copies for %lld matching profiles and %lld matching macros.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>La fusion crée une copie de chaque élément déjà présent (%#@profiles@ et %#@macros@).</string>
+		<key>macros</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld macro</string>
+			<key>other</key>
+			<string>%lld macros</string>
+		</dict>
+		<key>profiles</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld profil</string>
+			<key>other</key>
+			<string>%lld profils</string>
+		</dict>
+	</dict>
+	<key>The file has %lld missing profile or macro references. Import clears these assignments.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@references@</string>
+		<key>references</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Le fichier contient %lld référence à un profil ou à une macro introuvable. L’importation effacera cette affectation.</string>
+			<key>other</key>
+			<string>Le fichier contient %lld références à des profils ou macros introuvables. L’importation effacera ces affectations.</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

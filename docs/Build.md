@@ -40,6 +40,17 @@ The website builds to `build/site/` and links to the architecture-specific disk 
 
 GitHub Actions uploads **Dial-OSS-Apple-silicon**, **Dial-OSS-Intel**, and **Dial-OSS-Website** as artifacts. Successful **Build macOS** runs on `main` in the official repository automatically publish the site and both installers to GitHub Pages. [Build workflow](../.github/workflows/build-macos.yml)
 
+## Dial artwork
+
+The app bundles the [D100H diagram](../Resources/D100H.svg). Its `button-labels` group contains the English labels, which you can hide for an unlabelled illustration.
+
+| Icon | Full device | Dial only |
+| --- | --- | --- |
+| App | [AppIcon.svg](../Resources/AppIcon.svg) | [AppIconDial.svg](../Resources/AppIconDial.svg) |
+| Menu bar | [MenuBarIcon.svg](../Resources/MenuBarIcon.svg) | [MenuBarIconDial.svg](../Resources/MenuBarIconDial.svg) |
+
+Keep these standalone SVGs in sync with the [interactive diagram](../Sources/DialApp/Mappings/DeviceDiagram.swift), [app icon drawing script](../scripts/draw-app-icon.swift) and [menu bar drawing code](../Sources/DialApp/Application/D100HMenuBarIcon.swift). Running `swift scripts/draw-app-icon.swift` regenerates the two ICNS files and a PNG preview without changing the SVGs.
+
 ## Refresh screenshots and bundled Help
 
 Run `./scripts/capture-screenshots.sh` on macOS to refresh the seven PNGs in `site/images/` used by the website and bundled Help. To save a separate preview, pass an output directory such as `./scripts/capture-screenshots.sh --all build/screenshot-preview`.
@@ -78,6 +89,8 @@ Use a physical D100H to check the controls and output in other apps. Test Blueto
 6. Assign a two-group macro, run it twice, and confirm one group runs each time. Switch apps during a delayed macro and check that pending steps stop.
 7. Record a combination of two buttons and a combination of a held button and a dial turn. Assign different actions and test them in another app. Check that the individual button mappings run only when those controls are used alone.
 8. Close Settings and repeat a mapping in another app. Choose **Quit Driver** and check that the dial returns to its factory behavior. Reopen Dial OSS to restart the driver.
-9. In Driver Settings, turn **Haptic feedback** off and on. Turn the dial after each change and check that the built-in tactile detents follow the displayed setting. With Virtual Shuttle active, drag the overlay and check that it reopens in the saved location.
+9. In Driver Settings, try **Haptic feedback** set to **On** and **Off**. Check each setting during ordinary turns and in Virtual Shuttle. With Virtual Shuttle active, drag the overlay and check that it reopens in the saved location.
+   - Choose **Virtual Shuttle Only** and **Click Dial to Toggle**. Check that ordinary turns feel smooth, detents stay on as you cross Center, and turns feel smooth again after exit. Toggle rapidly and verify that the detents match the final mode.
+   - Disconnect while the shuttle is active. Reconnect and verify that ordinary turns feel smooth and entering the shuttle restores detents. Try a side button and **Press and Turn Dial**. Check release and idle timeout, and note how the first step feels when entering or leaving the shuttle.
 10. In **Driver Settings… → Ulanzi D100H**, record the original **Standby timer** and **Sleep timer** values. Set distinct intervals, then try **Off** on each timer separately. After each change, check that the dial confirms the selected value and the other timer stays unchanged. Reconnect, verify both values, then restore the original settings.
 11. On a Dual-Mode dial paired over Bluetooth, plug in a USB data cable while the driver is running. Confirm that **Connection** shows USB and that each press fires once. Unplug while holding a repeating button and verify that the repeat stops. Check that Bluetooth resumes and that each press still fires once. On a Standard dial, confirm that charging leaves Bluetooth active.

@@ -148,7 +148,11 @@ On a return to Center, the driver uses a matching **From → Center** action if 
 
 Drag the body of the optional overlay to move it, or drag any corner to resize it proportionally. Dial OSS remembers the overlay’s size and position. Use **Driver Settings… → Virtual Shuttle → Overlay appearance** to choose **Clear Glass**, **Tinted Glass**, or **Classic**. Clear Glass is the default on macOS 26 or later. Both glass options follow the system’s light or dark appearance. Earlier macOS versions use Classic.
 
-While Virtual Shuttle is active, the Dial OSS menu bar icon shows a ShuttlePRO v2 ring outline and the current level. Left positions show −1 through −7 and right positions show +1 through +7. At Center, **Dial Only** shows two short rotation arrows, one clockwise and one counterclockwise. The **D100H** icon shows 0. To change the dial’s built-in haptic detents, open **Driver Settings… → Ulanzi D100H → Haptic feedback** while the dial is connected. This is a device-wide setting.
+While Virtual Shuttle is active, the Dial OSS menu bar icon shows a ShuttlePRO v2 ring outline and the current level. Left positions show −1 through −7 and right positions show +1 through +7. At Center, **Dial Only** shows two short rotation arrows, one clockwise and one counterclockwise. The **D100H** icon shows 0.
+
+With the dial connected, open **Driver Settings… → Ulanzi D100H → Haptic feedback** and choose **On**, **Off**, or **Virtual Shuttle Only**. This setting applies to all profiles. **Virtual Shuttle Only** turns the tactile detents on when you enter the shuttle, keeps them on at Center, and turns them off when you exit.
+
+With **Press and Turn Dial**, the first step tells the driver you’ve entered the shuttle, so you may feel no detent on that step. If you turn normally before the idle timeout, you may still feel a detent on the first normal step.
 
 Every enabled trigger supports 225 virtual inputs across 15 zones and 210 directed transitions. [Mapping count breakdown](#available-combinations)
 
