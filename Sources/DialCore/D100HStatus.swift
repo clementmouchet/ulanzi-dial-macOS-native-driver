@@ -9,6 +9,18 @@ enum D100HConnection: String, Codable, Sendable {
     case connected
 }
 
+enum D100HHapticsMode: String, CaseIterable, Codable, Sendable {
+    case on, off, virtualShuttleOnly
+
+    func isEnabled(virtualShuttleActive: Bool) -> Bool {
+        switch self {
+        case .on: true
+        case .off: false
+        case .virtualShuttleOnly: virtualShuttleActive
+        }
+    }
+}
+
 extension D100HTimer {
     var presets: [UInt32] {
         switch self {
@@ -35,6 +47,7 @@ struct D100HStatus: Equatable, Codable, Sendable {
     var batteryLevel: Int? = nil
     var charging: Bool? = nil
     var haptics: Bool? = nil
+    var hapticsMode: D100HHapticsMode? = nil
     var standbySeconds: UInt32? = nil
     var sleepSeconds: UInt32? = nil
     var firmwareVersion: String? = nil

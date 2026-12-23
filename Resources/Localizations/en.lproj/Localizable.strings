@@ -476,6 +476,7 @@
 "Notification Center" = "Notification Center";
 "OK" = "OK";
 "Off" = "Off";
+"On" = "On";
 "Once Only" = "Once Only";
 "Open Accessibility…" = "Open Accessibility…";
 "Open Application" = "Open Application";
@@ -855,6 +856,7 @@
 "Use a shorter message and send one group of mappings at a time." = "Use a shorter message and send one group of mappings at a time.";
 "Use for %@" = "Use for %@";
 "Virtual Shuttle" = "Virtual Shuttle";
+"Virtual Shuttle Only" = "Virtual Shuttle Only";
 "Virtual Shuttle Trigger" = "Virtual Shuttle Trigger";
 "Virtual Shuttle activation" = "Virtual Shuttle activation";
 "Virtual Shuttle reserves one of these controls in this profile." = "Virtual Shuttle reserves one of these controls in this profile.";

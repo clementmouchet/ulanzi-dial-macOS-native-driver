@@ -476,6 +476,7 @@
 "Notification Center" = "알림 센터";
 "OK" = "확인";
 "Off" = "끔";
+"On" = "켬";
 "Once Only" = "한 번만";
 "Open Accessibility…" = "손쉬운 사용 열기…";
 "Open Application" = "애플리케이션 열기";
@@ -716,13 +717,13 @@
 "The dial action has no readable press or rotation directions." = "다이얼 동작에 읽을 수 있는 누름 또는 회전 방향이 없습니다.";
 "The dial didn’t confirm the change. Try again or reconnect to check the timer." = "다이얼이 변경을 확인하지 않았습니다. 다시 시도하거나 다시 연결해서 타이머를 확인하세요.";
 "The dial direction is unsupported." = "지원하지 않는 다이얼 방향입니다.";
-"The dial isn’t ready to change haptic feedback." = "다이얼이 햅틱 피드백을 바꿀 준비가 되지 않았습니다.";
+"The dial isn’t ready to change haptic feedback." = "지금은 다이얼의 햅틱 피드백 설정을 변경할 수 없습니다.";
 "The dial isn’t ready to change this timer." = "다이얼이 이 타이머를 바꿀 준비가 되지 않았습니다.";
 "The dial trigger has no readable list of press and rotation actions." = "다이얼 트리거에 읽을 수 있는 누름 및 회전 동작 목록이 없습니다.";
 "The draft has no change to restore for %@. Which mapping should I move?" = "초안에 %@에 대해 복원할 변경 사항이 없습니다. 어느 매핑을 옮길까요?";
 "The driver couldn’t read the request." = "드라이버가 요청을 읽지 못했습니다.";
 "The file has %lld missing profile or macro references. Import clears these assignments." = "이 파일에 없는 프로필 또는 매크로 참조가 %lld개 있습니다. 가져오면 이 할당이 지워집니다.";
-"The haptic feedback request timed out." = "햅틱 피드백 요청이 시간 초과됐습니다.";
+"The haptic feedback request timed out." = "햅틱 피드백 설정 요청 시간이 초과되었습니다.";
 "The imported combination runs its action once." = "가져온 조합은 동작을 한 번만 실행합니다.";
 "The macro delay or repeat count exceeds Dial OSS limits." = "매크로 지연 시간 또는 반복 횟수가 Dial OSS 한도를 넘습니다.";
 "The macro is missing or empty." = "매크로가 없거나 비어 있습니다.";
@@ -855,6 +856,7 @@
 "Use a shorter message and send one group of mappings at a time." = "더 짧은 메시지를 쓰고 매핑 그룹을 한 번에 하나씩 보내세요.";
 "Use for %@" = "%@에 사용";
 "Virtual Shuttle" = "가상 셔틀";
+"Virtual Shuttle Only" = "가상 셔틀에서만";
 "Virtual Shuttle Trigger" = "가상 셔틀 트리거";
 "Virtual Shuttle activation" = "가상 셔틀 활성화";
 "Virtual Shuttle reserves one of these controls in this profile." = "가상 셔틀이 이 프로필에서 이 컨트롤 중 하나를 예약합니다.";

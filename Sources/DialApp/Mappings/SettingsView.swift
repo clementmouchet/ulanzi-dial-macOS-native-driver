@@ -1303,10 +1303,17 @@ struct DriverSettingsView: View {
                         LabeledContent("Firmware", value: version)
                     }
                     if let haptics = model.status.haptics {
-                        Toggle("Haptic feedback", isOn: Binding(
-                            get: { model.status.haptics ?? haptics }, set: model.setHaptics
-                        ))
-                        .disabled(model.status.connection != .connected || model.status.pendingHaptics != nil)
+                        let mode = model.status.hapticsMode
+                        NativeSettingsPicker("Haptic feedback", selection: Binding(
+                            get: { mode ?? (haptics ? .on : .off) }, set: model.setHapticsMode
+                        ), fallback: .menu) {
+                            Text("On").tag(D100HHapticsMode.on)
+                            Text("Off").tag(D100HHapticsMode.off)
+                            if mode != nil {
+                                Text("Virtual Shuttle Only").tag(D100HHapticsMode.virtualShuttleOnly)
+                            }
+                        }
+                        .disabled(model.status.connection != .connected || (mode == nil && model.status.pendingHaptics != nil))
                         if model.status.pendingHaptics != nil {
                             Text("Waiting for the dial…")
                                 .font(.callout)

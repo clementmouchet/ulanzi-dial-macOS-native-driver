@@ -27,4 +27,9 @@ await runAsyncTests("D100H connections", [
     ("Preserves Bluetooth while probing and handles a silent wired link", testUSBRecovery),
     ("Drops pending writes when a different connection takes over", testInterruptedSettings),
     ("Verifies USB timer writes and haptics on the active link", testUSBSettings),
+    ("Honors all three haptic feedback modes on shuttle entry and exit", testShuttleHaptics),
+    ("Coalesces rapid shuttle changes while waiting for the link or an acknowledgement", testRapidShuttleHaptics),
+    ("Applies saved shuttle haptics after a fresh read on every connection", testShuttleHapticsReconnect),
+    ("Recovers lost haptics replies without dropping an exit", testHapticsRecovery),
+    ("Retries the initial haptics read and turns feedback off on shutdown", testHapticsSessionBoundaries),
 ])

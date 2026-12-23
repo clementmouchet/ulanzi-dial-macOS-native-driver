@@ -89,6 +89,7 @@ final class DialModel: ObservableObject {
         if preview {
             status = D100HStatus(connection: .connected, deviceName: "UlanziDial", batteryLevel: 84, haptics: true,
                                  standbySeconds: 180, sleepSeconds: 3600, firmwareVersion: "1.4.4")
+            status.hapticsMode = .on
             accessibility = true
             mappings.fallback[.clockwise] = .smoothScroll(.down, pixels: 48)
             let sample = DialMacro(name: String(localized: "Jump Through a Page"), groups: [
@@ -475,12 +476,16 @@ final class DialModel: ObservableObject {
         refreshDriver()
     }
 
-    func setHaptics(_ enabled: Bool) {
-        guard status.connection == .connected, status.haptics != nil, status.pendingHaptics == nil else { return }
+    func setHapticsMode(_ mode: D100HHapticsMode) {
+        guard status.connection == .connected, status.haptics != nil else { return }
         if preview {
-            status.haptics = enabled
-        } else {
-            perform(.setHaptics(enabled))
+            status.hapticsMode = mode
+            status.haptics = mode.isEnabled(virtualShuttleActive: virtualShuttlePosition != nil)
+        } else if status.hapticsMode != nil {
+            perform(.setHapticsMode(mode))
+        } else if mode != .virtualShuttleOnly, status.pendingHaptics == nil {
+            // Older drivers only accept a fixed setting, one request at a time.
+            perform(.setHaptics(mode == .on))
         }
     }
 

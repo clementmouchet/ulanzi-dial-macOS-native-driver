@@ -24,6 +24,9 @@ func testDriverCommandsRoundTrip() throws {
         ("reconnect", .reconnect, { if case .reconnect = $0 { true } else { false } }),
         ("setHaptics", .setHaptics(true), { if case .setHaptics(true) = $0 { true } else { false } }),
         ("setHaptics", .setHaptics(false), { if case .setHaptics(false) = $0 { true } else { false } }),
+        ("setHapticsMode", .setHapticsMode(.virtualShuttleOnly), {
+            if case .setHapticsMode(.virtualShuttleOnly) = $0 { true } else { false }
+        }),
         ("setTimer", .setTimer(.standby, seconds: 180), {
             if case .setTimer(.standby, seconds: 180) = $0 { true } else { false }
         }),
@@ -112,7 +115,7 @@ func testExistingDriverRequests() throws {
 
 func testDriverSnapshotRoundTrip() throws {
     let status = D100HStatus(connection: .connected, deviceName: "Test Dial", transport: .usb, batteryLevel: 82, charging: true,
-                             haptics: false, standbySeconds: 0, sleepSeconds: 7200, firmwareVersion: "1.4.4",
+                             haptics: false, hapticsMode: .virtualShuttleOnly, standbySeconds: 0, sleepSeconds: 7200, firmwareVersion: "1.4.4",
                              pendingHaptics: true, standbyUpdate: .pending(180), sleepUpdate: .failed)
     let active = ActiveDialProfile(id: "editor", name: "Editing", application: .init(pid: 42, bundleID: "example.editor", name: "Editor"),
                                    isManual: true)

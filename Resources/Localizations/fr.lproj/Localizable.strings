@@ -476,6 +476,7 @@
 "Notification Center" = "Centre de notifications";
 "OK" = "OK";
 "Off" = "Désactivé";
+"On" = "Activé";
 "Once Only" = "Une seule fois";
 "Open Accessibility…" = "Ouvrir les réglages d’accessibilité…";
 "Open Application" = "Ouvrir une app";
@@ -716,13 +717,13 @@
 "The dial action has no readable press or rotation directions." = "Impossible de lire les paramètres d’appui ou de rotation de la molette.";
 "The dial didn’t confirm the change. Try again or reconnect to check the timer." = "Le D100H n’a pas confirmé la modification. Réessayez ou reconnectez le D100H pour vérifier le délai.";
 "The dial direction is unsupported." = "Ce sens de rotation de la molette n’est pas pris en charge.";
-"The dial isn’t ready to change haptic feedback." = "Le D100H n’est pas prêt à modifier le retour haptique.";
+"The dial isn’t ready to change haptic feedback." = "Impossible de modifier le retour haptique pour le moment.";
 "The dial isn’t ready to change this timer." = "Le D100H n’est pas prêt à modifier ce délai.";
 "The dial trigger has no readable list of press and rotation actions." = "Impossible de lire la liste des actions associées aux appuis et aux rotations de la molette.";
 "The draft has no change to restore for %@. Which mapping should I move?" = "Le brouillon ne contient aucune modification à restaurer pour « %@ ». Quelle affectation dois-je déplacer ?";
 "The driver couldn’t read the request." = "Le pilote n’a pas pu lire la demande.";
 "The file has %lld missing profile or macro references. Import clears these assignments." = "Le fichier contient %lld références à des profils ou macros introuvables. L’importation effacera ces affectations.";
-"The haptic feedback request timed out." = "Le D100H n’a pas répondu à temps à la demande de modification du retour haptique.";
+"The haptic feedback request timed out." = "Le D100H n’a pas confirmé le réglage du retour haptique à temps.";
 "The imported combination runs its action once." = "La combinaison importée exécute son action une seule fois.";
 "The macro delay or repeat count exceeds Dial OSS limits." = "Le délai ou le nombre de répétitions de la macro dépasse les limites de Dial OSS.";
 "The macro is missing or empty." = "La macro est introuvable ou vide.";
@@ -855,6 +856,7 @@
 "Use a shorter message and send one group of mappings at a time." = "Raccourcissez votre message et envoyez un seul groupe d’affectations à la fois.";
 "Use for %@" = "Utiliser pour %@";
 "Virtual Shuttle" = "Navette virtuelle";
+"Virtual Shuttle Only" = "Navette virtuelle uniquement";
 "Virtual Shuttle Trigger" = "Déclencheur de la navette virtuelle";
 "Virtual Shuttle activation" = "Activation de la navette virtuelle";
 "Virtual Shuttle reserves one of these controls in this profile." = "Dans ce profil, l’une de ces commandes est réservée à la navette virtuelle.";
